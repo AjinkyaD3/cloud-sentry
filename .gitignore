@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.db
+demo/shop-api/
+.venv/
+node_modules/
+.env

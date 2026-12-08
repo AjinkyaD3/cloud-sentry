@@ -1,0 +1,7 @@
+[
+ {"id":"CVE-2018-16487","ecosystem":"npm","package":"lodash","fixed":"4.17.11","severity":"HIGH","cwe":"CWE-400","title":"lodash: prototype pollution in utility functions"},
+ {"id":"CVE-2020-7598","ecosystem":"npm","package":"minimist","fixed":"1.2.3","severity":"MEDIUM","cwe":"CWE-1321","title":"minimist: prototype pollution"},
+ {"id":"CVE-2021-44228","ecosystem":"maven","package":"log4j-core","fixed":"2.15.0","severity":"CRITICAL","cwe":"CWE-502","title":"Log4Shell: remote code execution via JNDI lookup"},
+ {"id":"CVE-2020-14343","ecosystem":"pypi","package":"pyyaml","fixed":"5.4","severity":"CRITICAL","cwe":"CWE-20","title":"PyYAML: arbitrary code execution via full_load"},
+ {"id":"CVE-2018-1000656","ecosystem":"pypi","package":"flask","fixed":"0.12.3","severity":"HIGH","cwe":"CWE-20","title":"Flask: denial of service via crafted JSON"}
+]

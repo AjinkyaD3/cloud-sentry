@@ -1,0 +1,49 @@
+rules:
+  - id: cs.python.eval-injection
+    languages: [python]
+    severity: ERROR
+    message: "eval() on untrusted data allows arbitrary code execution."
+    metadata: {cwe: ["CWE-95"], cs_severity: CRITICAL}
+    pattern: eval(...)
+  - id: cs.python.shell-injection
+    languages: [python]
+    severity: ERROR
+    message: "subprocess call with shell=True can allow OS command injection."
+    metadata: {cwe: ["CWE-78"], cs_severity: HIGH}
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: cs.python.sql-string-concat
+    languages: [python]
+    severity: ERROR
+    message: "SQL query built with string formatting/concatenation is vulnerable to SQL injection."
+    metadata: {cwe: ["CWE-89"], cs_severity: HIGH}
+    pattern-either:
+      - pattern: $C.execute(<... $A + $B ...>)
+      - pattern: $C.execute("..." % $X)
+      - pattern: $C.execute(f"...")
+      - pattern: $C.execute("...".format(...))
+  - id: cs.python.yaml-unsafe-load
+    languages: [python]
+    severity: WARNING
+    message: "yaml.load without SafeLoader can execute arbitrary objects."
+    metadata: {cwe: ["CWE-502"], cs_severity: HIGH}
+    pattern: yaml.load($X)
+  - id: cs.python.weak-hash
+    languages: [python]
+    severity: WARNING
+    message: "MD5/SHA1 are weak hashes; do not use for passwords or integrity."
+    metadata: {cwe: ["CWE-327"], cs_severity: MEDIUM}
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+  - id: cs.flask.debug-enabled
+    languages: [python]
+    severity: WARNING
+    message: "Flask debug mode exposes an interactive debugger; disable in production."
+    metadata: {cwe: ["CWE-489"], cs_severity: MEDIUM}
+    pattern: $APP.run(..., debug=True, ...)
+  - id: cs.js.eval
+    languages: [javascript]
+    severity: ERROR
+    message: "eval() on untrusted input allows code execution."
+    metadata: {cwe: ["CWE-95"], cs_severity: HIGH}
+    pattern: eval(...)
