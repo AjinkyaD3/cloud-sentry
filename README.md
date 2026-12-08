@@ -17,7 +17,7 @@ CloudSentry watches a code repository, **detects** vulnerabilities (code, depend
 | AI explanations | 🟡 offline templates by default; uses Claude API if `ANTHROPIC_API_KEY` is set (cached by fingerprint, secrets redacted) |
 | PR comment + pass/fail check | ✅ generated as Markdown (not yet posted to GitHub) |
 | Dashboard | ✅ static HTML (`demo/dashboard.html`) |
-| GitHub App / webhooks / queue / workers / Postgres / Next.js | ❌ not built yet — see `docs/BUILD_SPEC.md` |
+| GitHub App / webhooks / queue / workers / Postgres / Next.js | ❌ not built yet — see `docs/design/BUILD_SPEC.md` |
 
 ## Run it
 ```bash
@@ -43,8 +43,8 @@ cloudsentry/   engines.py (scanners) · core.py (normalize/fingerprint/compare/s
 rules/         rules.yml (Semgrep rules) · advisories.json (SCA stand-in)
 demo/          make_demo.py · sample outputs
 tests/         unit tests
-docs/          PROJECT_CORE.md · SRS_AND_DESIGN.md · BUILD_SPEC.md   (full design + task list for Claude Code/Codex)
+docs/          README.md (index) · stage1/ (college deliverables: letter → report) · design/ (spec for Claude Code/Codex) · reference/
 ```
 
 ## Next steps
-Follow `docs/BUILD_SPEC.md` (task order with acceptance criteria). Read `AGENTS.md` first if you use Claude Code / Codex.
+Follow `docs/design/BUILD_SPEC.md` (task order with acceptance criteria). Read `AGENTS.md` first if you use Claude Code / Codex.
