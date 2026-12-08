@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph M1[Module 1 - Ingestion and Scanning]
+    A1[GitHub App + webhook receiver]
+    A2[Redis job queue]
+    A3[Docker scan workers: Semgrep / Trivy / Gitleaks]
+  end
+  subgraph M2[Module 2 - Normalization and Storage]
+    B1[Unified finding schema]
+    B2[Fingerprint + dedup]
+    B3[New / Existing / Fixed comparison]
+    B4[(PostgreSQL)]
+  end
+  subgraph M3[Module 3 - AI Explanation]
+    C1[Secret redaction]
+    C2[Prompt + Claude API]
+    C3[Fingerprint cache + static fallback]
+  end
+  subgraph M4[Module 4 - PR Bot and Incidents]
+    D1[PR comment + status check]
+    D2[Incident engine Open/Ack/Resolved]
+    D3[Email / Slack alerts, MTTR]
+  end
+  subgraph M5[Module 5 - Dashboard]
+    E1[Next.js + Tailwind UI]
+    E2[REST API]
+  end
+  M1 --> M2 --> M3 --> M4
+  M2 --> M5
+  M4 --> M5

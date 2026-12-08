@@ -1,0 +1,21 @@
+digraph G {
+  rankdir=LR; splines=true; nodesep=0.25; ranksep=1.6; fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=12]; edge [arrowhead=none, color="#475569"];
+  subgraph cluster_sys { label="CloudSentry"; style="rounded,filled"; fillcolor="#f8fafc"; color="#94a3b8"; fontsize=16;
+    node [shape=ellipse, style=filled, fillcolor="#e0e7ff", color="#6366f1"];
+    uc1 [label="UC-1\nSign in with GitHub"]; uc2 [label="UC-2\nConnect repository"]; uc3 [label="UC-3\nConfigure repo policy"];
+    uc5 [label="UC-5\nRun manual scan"]; uc6 [label="UC-6\nView findings"]; uc7 [label="UC-7\nView AI explanation & fix"];
+    uc8 [label="UC-8\nReview PR result"]; uc9 [label="UC-9\nManage incident"]; uc10 [label="UC-10\nView dashboard & trends"];
+    uc11 [label="UC-11\nReceive alert"]; uc12 [label="UC-12\nExport report"]; uc4 [label="UC-4\nScan on push / PR"];
+  }
+  dev [label="Developer", shape=box, style="rounded,filled", fillcolor="#dbeafe", color="#1d4ed8"];
+  adm [label="Admin", shape=box, style="rounded,filled", fillcolor="#dbeafe", color="#1d4ed8"];
+  gh [label="GitHub\n(system)", shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#b45309"];
+  ai [label="AI Service\n(system)", shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#b45309"];
+  {rank=same; dev; adm}
+  dev -> {uc1 uc5 uc6 uc7 uc8 uc9 uc10 uc11};
+  adm -> {uc1 uc2 uc3 uc9 uc10 uc12};
+  gh -> uc4;
+  uc7 -> ai [style=dashed];
+  uc4 -> uc7 [style=dashed, arrowhead=vee, label="«include»", fontsize=10];
+}

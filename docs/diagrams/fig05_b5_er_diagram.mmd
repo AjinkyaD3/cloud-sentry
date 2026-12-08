@@ -1,0 +1,14 @@
+erDiagram
+  USER ||--o{ MEMBERSHIP : has
+  ORG ||--o{ MEMBERSHIP : has
+  ORG ||--o{ REPOSITORY : owns
+  REPOSITORY ||--o{ SCAN : has
+  SCAN ||--o{ FINDING_OCCURRENCE : produces
+  FINDING ||--o{ FINDING_OCCURRENCE : "seen in"
+  REPOSITORY ||--o{ FINDING : tracks
+  FINDING ||--o| EXPLANATION : has
+  FINDING ||--o| INCIDENT : "may open"
+  INCIDENT ||--o{ INCIDENT_EVENT : logs
+  USER ||--o{ INCIDENT : "assigned"
+  REPOSITORY ||--o{ SETTING : configures
+  EXPLANATION ||--o{ FEEDBACK : receives

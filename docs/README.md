@@ -20,3 +20,7 @@ Rule: copy the content into the right file and format, change only names/dates. 
 
 ## `reference/`
 `AgroMate_Benchmark_and_Gap_Fill.md` (what the previous batch submitted, our gap-fill) · `Extended_Literature_and_Samples.md` (verified papers, Semgrep/Trivy samples, prompts, templates, wireframes, extra test cases).
+
+## `diagrams/` and `images/`
+`diagrams/` holds the diagram sources (Mermaid `.mmd`, Graphviz `.dot`); `images/` holds the rendered PNGs used by the report, paper and PPT (figures `fig01`–`fig15`, prototype screenshots `ui01`–`ui03`).
+Re-render: `mmdc -i docs/diagrams/<name>.mmd -o docs/images/<name>.png -s 2` (Mermaid CLI) and `dot -Tpng docs/diagrams/fig12_use_case_diagram.dot -o docs/images/fig12_use_case_diagram.png` (Graphviz).

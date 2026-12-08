@@ -1,0 +1,26 @@
+sequenceDiagram
+  actor Dev as Developer
+  participant GH as GitHub
+  participant API as Spring Boot API
+  participant Q as Redis Queue
+  participant W as Scan Worker
+  participant DB as PostgreSQL
+  participant AI as AI Service
+  Dev->>GH: Open / update PR
+  GH->>API: webhook (pull_request)
+  API->>API: verify signature, dedupe delivery
+  API->>DB: create Scan (QUEUED)
+  API->>GH: status check = pending
+  API->>Q: enqueue job
+  Q->>W: job
+  W->>GH: fetch commit (token)
+  W->>W: run Semgrep + Trivy (sandbox)
+  W->>API: raw results
+  API->>DB: normalize, fingerprint, compare
+  loop each new fingerprint
+    API->>AI: finding + context (secrets redacted)
+    AI-->>API: explanation + fix
+    API->>DB: save explanation
+  end
+  API->>GH: PR comment + status (pass/fail)
+  GH-->>Dev: result on PR

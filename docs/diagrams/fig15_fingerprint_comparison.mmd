@@ -1,0 +1,13 @@
+flowchart LR
+  F[Raw finding] --> N[Normalize path and snippet]
+  N --> K{Category?}
+  K -->|SAST / Secret / IaC| H1["sha256(rule_id | path | hash(snippet))"]
+  K -->|SCA| H2["sha256(CVE | package | manifest path)"]
+  H1 --> FP[(Fingerprint)]
+  H2 --> FP
+  FP --> C{In base-branch scan?}
+  C -->|No| NEW[NEW - shown in PR]
+  C -->|Yes| EX[EXISTING - not repeated]
+  PREV[Base-branch fingerprints] --> C
+  PREV --> G{Missing now?}
+  G -->|Yes| FIX[FIXED - incident auto-resolves]

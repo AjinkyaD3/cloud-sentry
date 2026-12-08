@@ -1,0 +1,8 @@
+flowchart LR
+  Dev((Developer)) -->|Repo settings, actions| S[CloudSentry System]
+  S -->|Findings, incidents, reports| Dev
+  GH((GitHub)) -->|Push/PR events, code| S
+  S -->|PR comments, status checks| GH
+  S -->|Finding context| LLM((AI Service))
+  LLM -->|Explanation, fix| S
+  S -->|Alerts| Notif((Email / Slack))

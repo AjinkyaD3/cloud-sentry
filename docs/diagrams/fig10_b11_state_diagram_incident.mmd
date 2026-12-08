@@ -1,0 +1,7 @@
+stateDiagram-v2
+  [*] --> Open: Critical/High finding on main
+  Open --> Acknowledged: user acknowledges
+  Acknowledged --> Resolved: user resolves / scan no longer finds it
+  Open --> Resolved: scan no longer finds it
+  Resolved --> Open: finding reappears
+  Resolved --> [*]

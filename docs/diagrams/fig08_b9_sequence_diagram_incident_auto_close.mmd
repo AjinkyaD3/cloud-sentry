@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant Sch as Scan on main
+  participant API as Incident Engine
+  participant DB as PostgreSQL
+  participant N as Notifier
+  Sch->>API: scan completed (main)
+  API->>DB: fetch OPEN/ACK incidents of repo
+  loop each incident
+    API->>DB: finding still present in scan?
+    alt not present
+      API->>DB: status = RESOLVED, resolved_at = now
+      API->>DB: event AUTO_RESOLVED
+      API->>N: notify resolved
+    else present
+      API->>DB: keep open
+    end
+  end
+  API->>DB: new Critical/High findings -> create incidents
+  API->>N: email alert (opened)
