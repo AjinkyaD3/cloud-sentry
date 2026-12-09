@@ -1,4 +1,4 @@
-# 01 — Project Core (single source of truth)
+# 01: Project Core (single source of truth)
 
 Everything else (abstract, report, PPT, paper) is derived from this file. Change here first.
 
@@ -7,7 +7,7 @@ Everything else (abstract, report, PPT, paper) is derived from this file. Change
 **Suggested full title (for report/PPT/abstract):**
 > **CloudSentry: A Cloud-Based Platform for Detecting Security Issues in Source Code and Dependencies and Managing Them as Incidents, with AI-Generated Explanations**
 
-Short form: **CloudSentry — Cloud-Based Incident and Issue Detection Platform**
+Short form: **CloudSentry, Cloud-Based Incident and Issue Detection Platform**
 
 ## Project area / domain / platform
 - **Area:** Cloud Computing, DevSecOps, Software Security, Applied AI
@@ -19,9 +19,9 @@ Short form: **CloudSentry — Cloud-Based Incident and Issue Detection Platform*
 CloudSentry scans every push and pull request for security vulnerabilities in code and dependencies, explains each issue in plain English with a suggested fix, blocks risky pull requests, and tracks serious issues as incidents until they are fixed.
 
 ## Problem statement (formal)
-Small development teams and student projects increasingly depend on open-source libraries and fast release cycles, but lack a dedicated security engineer. Existing scanners (SAST and SCA tools) report dense, expert-level output, run as separate tools with separate dashboards, and stop at detection — they do not tell a developer what to fix or track whether a serious issue was actually resolved. As a result, vulnerabilities stay unnoticed or unfixed. There is a need for a unified, cloud-based platform that detects issues in code and dependencies, explains them in actionable language, and manages critical findings as incidents through to resolution.
+Small development teams and student projects increasingly depend on open-source libraries and fast release cycles, but lack a dedicated security engineer. Existing scanners (SAST and SCA tools) report dense, expert-level output, run as separate tools with separate dashboards, and stop at detection, they do not tell a developer what to fix or track whether a serious issue was actually resolved. As a result, vulnerabilities stay unnoticed or unfixed. There is a need for a unified, cloud-based platform that detects issues in code and dependencies, explains them in actionable language, and manages critical findings as incidents through to resolution.
 
-### Problem statement — short form (booklet asks for 10-20 words)
+### Problem statement: short form (booklet asks for 10-20 words)
 > "A cloud platform that detects code and dependency vulnerabilities, explains fixes using AI, and tracks critical issues as incidents until fixed." (19 words)
 
 ## Motivation
@@ -54,7 +54,7 @@ Small development teams and student projects increasingly depend on open-source 
 **Out of scope:** writing our own detection engines; automatic merging of fixes; runtime/production monitoring of live servers (APM, logs); GitLab/Bitbucket; scanning of compiled binaries.
 
 ## Why the name "Incident" fits (clarification for the panel)
-The registered topic says "Incident and Issue Detectors". CloudSentry detects **issues** (vulnerabilities, secrets, misconfigurations, code-quality problems) and converts the serious ones into **incidents** (tracked, assigned, time-measured, auto-closed). It catches problems *before* they become production incidents — proactive rather than reactive.
+The registered topic says "Incident and Issue Detectors". CloudSentry detects **issues** (vulnerabilities, secrets, misconfigurations, code-quality problems) and converts the serious ones into **incidents** (tracked, assigned, time-measured, auto-closed). It catches problems *before* they become production incidents, proactive rather than reactive.
 
 ## Novelty / contribution (what we say is ours)
 We do not claim new detection algorithms. The contribution is the integration layer:
@@ -106,9 +106,9 @@ Cloud computing; DevSecOps; static application security testing (SAST); software
 
 ---
 
-## ABSTRACT (ready to paste — ~290 words, Times New Roman 12, 1.5 spacing)
+## ABSTRACT (ready to paste: ~290 words, Times New Roman 12, 1.5 spacing)
 
-**Background.** Modern software depends heavily on open-source libraries and rapid release cycles, which increases exposure to security vulnerabilities and code-quality defects. Small teams and student projects usually lack a dedicated security engineer, so the output of existing scanners — dense identifiers and stack traces reported by separate tools — is often ignored, and serious issues remain unresolved.
+**Background.** Modern software depends heavily on open-source libraries and rapid release cycles, which increases exposure to security vulnerabilities and code-quality defects. Small teams and student projects usually lack a dedicated security engineer, so the output of existing scanners, dense identifiers and stack traces reported by separate tools, is often ignored, and serious issues remain unresolved.
 
 **Aim.** This project presents CloudSentry, a cloud-based platform that detects security issues in source code and project dependencies, explains each issue in plain language with a suggested fix, and manages serious findings as incidents until they are resolved.
 

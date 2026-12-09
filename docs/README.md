@@ -1,6 +1,6 @@
 # Documentation index
 
-## `stage1/` — college deliverables (content only; paste into the official format when due)
+## `stage1/`: college deliverables (content only; paste into the official format when due)
 | File | Goes into | When |
 |---|---|---|
 | `00_Checklist_and_Requirements.md` | Syllabus + booklet requirements, submission checklist, questions for guide | Read first |
@@ -9,19 +9,20 @@
 | `03_PPT_Content.md` | Review PPT in the department template | Review I wk 6 / Review II wk 10 |
 | `04_Log_Book.md` | Project Log Book (.docx) + cover | Weekly; guide verifies wk 11 |
 | `05_Research_Paper.md` | Paper 1 (journal template) | Semester I |
-| `CloudSentry_Stage1_Project_Report.docx/.pdf` | **Final formatted Stage I report (SCOE format, 57 pages)** — fill guide name, seat numbers; update names if changed | Week 12 |
-| `06_Project_Report.md` | Preliminary report (department format) — Ch. 1–7, SRS, design, diagrams | Week 12 |
+| `CloudSentry_Stage1_Project_Report.docx/.pdf` | **Final formatted Stage I report (SCOE format, SPPU Stage I chapter order, 59 pages, page border)**, fill guide name, seat numbers; confirm HOD and Principal names | Week 12 |
+| `CloudSentry_Stage1_Review.pptx` | **Review PPT (28 slides + 5 extra slides, speaker notes included)** | Review I / II |
+| `06_Project_Report.md` | Preliminary report (department format), Ch. 1–7, SRS, design, diagrams | Week 12 |
 | `07_Booklet_Content.md` | Project Booklet pages | As pages come due |
 | `08_Viva_QA.md` | Revision for reviews and external exam | Before reviews |
 
 Rule: copy the content into the right file and format, change only names/dates. **Never invent log entries or results.** Items marked `[verify]` or `[year]` must be checked first.
 
-## `design/` — engineering
+## `design/`: engineering
 `PROJECT_CORE.md` (title, problem, objectives, scope, features, abstract) · `SRS_AND_DESIGN.md` (SRS, Mermaid diagrams, schema, algorithms, API, test cases) · `BUILD_SPEC.md` (team split, plan, task order, Claude Code/Codex prompts).
 
 ## `reference/`
 `AgroMate_Benchmark_and_Gap_Fill.md` (what the previous batch submitted, our gap-fill) · `Extended_Literature_and_Samples.md` (verified papers, Semgrep/Trivy samples, prompts, templates, wireframes, extra test cases).
 
 ## `diagrams/` and `images/`
-`diagrams/` holds the diagram sources (Mermaid `.mmd`, Graphviz `.dot`); `images/` holds the rendered PNGs used by the report, paper and PPT (figures `fig01`–`fig15`, prototype screenshots `ui01`–`ui03`).
+`diagrams/` holds the diagram sources (Mermaid `.mmd`, Graphviz `.dot`); `images/` holds the rendered PNGs used by the report, paper and PPT (figures `fig01`–`fig16`, prototype screenshots `ui01`–`ui03`).
 Re-render: `mmdc -i docs/diagrams/<name>.mmd -o docs/images/<name>.png -s 2` (Mermaid CLI) and `dot -Tpng docs/diagrams/fig12_use_case_diagram.dot -o docs/images/fig12_use_case_diagram.png` (Graphviz).

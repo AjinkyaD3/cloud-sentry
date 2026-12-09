@@ -1,14 +1,14 @@
-# Deliverable 4 — Log Book / Project Diary (paste into "2. Project Log Book.docx" + "Log Book Cover.docx")
+# Deliverable 4: Log Book / Project Diary (paste into "2. Project Log Book.docx" + "Log Book Cover.docx")
 
 
 Booklet rule: all entries must be **true**, verified by the guide, and signed by all four students and the guide each week. Changes must be countersigned. Bring the log book to every review and exam; Review IV also asks whether it is up to date.
 
-> **Honesty note:** entries marked ✅ come from real events visible in the team's group chat (dates in the chat). Entries marked 📝 are *proposed* for weeks where there is no record — write them only if the work actually happened; otherwise leave the week with a short true note (e.g., "College closed / no guide available; individual reading on SAST/SCA tools"). Do not invent activity.
+> **Honesty note:** entries marked ✅ come from real events visible in the team's group chat (dates in the chat). Entries marked 📝 are *proposed* for weeks where there is no record, write them only if the work actually happened; otherwise leave the week with a short true note (e.g., "College closed / no guide available; individual reading on SAST/SCA tools"). Do not invent activity.
 
 ---
 
 ## COVER PAGE (Project Log Book, Academic Year 2026-27)
-- Sinhgad Technical Education Society's, Sinhgad College of Engineering — Department of Information Technology — Academic Year 2026-27 — **Project Log Book**
+- Sinhgad Technical Education Society's, Sinhgad College of Engineering, Department of Information Technology, Academic Year 2026-27, **Project Log Book**
 - **Group No:** [____]  **Name of guide:** [Prof. ______]
 | Sr No | Roll No | Name of student |
 |---|---|---|
@@ -17,7 +17,7 @@ Booklet rule: all entries must be **true**, verified by the guide, and signed by
 | 3 | [____] | Vedant Gunjal |
 | 4 | [____] | Avadhut Noola |
 
-*(Note: the uploaded log-book sheet says "Academic Year 2025-26" in its header — change to 2026-27.)*
+*(Note: the uploaded log-book sheet says "Academic Year 2025-26" in its header, change to 2026-27.)*
 
 ## Sheet format (one per week)
 **Week number: __**
@@ -35,7 +35,7 @@ Signature row: Student 1 · Student 2 · Student 3 · Student 4 · Project Guide
 | 2 | 19 Aug | Review the shared topic research, compare options | Group reviewed topic options (including a cloud-based incident/issue detection platform) | |
 
 ### Week of 31 Aug – 6 Sep 2026 📝
-(Topic finalization — the chat shows the group chose the topic by 7 Sep. Write what actually happened: e.g., "Topic list submitted to department; topic 'Cloud-Based Incident and Issue Detectors Platform' selected.")
+(Topic finalization, the chat shows the group chose the topic by 7 Sep. Write what actually happened: e.g., "Topic list submitted to department; topic 'Cloud-Based Incident and Issue Detectors Platform' selected.")
 
 ### Week of 7 Sep 2026 ✅
 | Sr | Date | Activity planned | Status | Remark |

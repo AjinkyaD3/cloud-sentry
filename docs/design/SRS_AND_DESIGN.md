@@ -1,10 +1,10 @@
-# 03 — SRS and Design Pack (requirements, models, schema, APIs, algorithms, tests)
+# 03: SRS and Design Pack (requirements, models, schema, APIs, algorithms, tests)
 
 Diagrams are given as **Mermaid** code. Render at mermaid.live (export PNG/SVG) or paste into draw.io (Arrange → Insert → Advanced → Mermaid), then insert into the report. Use UML-correct symbols in the final versions (reviewers check "symbols correspond to UML standards").
 
 ---
 
-# PART A — SOFTWARE REQUIREMENT SPECIFICATION
+# PART A: SOFTWARE REQUIREMENT SPECIFICATION
 
 ## A1. Introduction
 **Purpose:** Specify requirements of CloudSentry v1.0.
@@ -112,18 +112,18 @@ Diagrams are given as **Mermaid** code. Render at mermaid.live (export PNG/SVG) 
 | UC-11 | Receive alert | Developer | Email/Slack |
 | UC-12 | Export report | Admin | PDF/CSV |
 
-**Use-case description example — UC-4 Scan on PR**
+**Use-case description example, UC-4 Scan on PR**
 - **Preconditions:** repo connected, webhook configured.
 - **Main flow:** (1) Developer opens/updates PR. (2) GitHub sends webhook. (3) System verifies signature and creates scan record. (4) Job is queued. (5) Worker clones commit, runs Semgrep/Trivy. (6) System normalizes, dedupes, compares with base branch. (7) AI explanations generated for new fingerprints. (8) System posts PR comment and status check. (9) Findings and scan appear on the dashboard.
 - **Alternate flows:** (5a) Clone fails → scan marked failed, status check "error". (6a) No new findings → status check passes, short comment.
 - **Postcondition:** scan, findings, explanations stored; PR status updated.
 
-## A8. Analysis model — SDLC
+## A8. Analysis model: SDLC
 Iterative incremental (Agile/Scrum-lite): sprint 1 scan pipeline; sprint 2 normalization + DB; sprint 3 AI layer; sprint 4 PR bot; sprint 5 incidents; sprint 6 dashboard; sprint 7 deployment + evaluation. Rationale: features are independent increments that can each be demonstrated.
 
 ---
 
-# PART B — DESIGN MODELS (Mermaid)
+# PART B: DESIGN MODELS (Mermaid)
 
 ## B1. System architecture (block)
 ```mermaid
@@ -264,7 +264,7 @@ classDiagram
   PrBot ..> Scan
 ```
 
-## B8. Sequence diagram — scan on pull request
+## B8. Sequence diagram: scan on pull request
 ```mermaid
 sequenceDiagram
   actor Dev as Developer
@@ -294,7 +294,7 @@ sequenceDiagram
   GH-->>Dev: result on PR
 ```
 
-## B9. Sequence diagram — incident auto-close
+## B9. Sequence diagram: incident auto-close
 ```mermaid
 sequenceDiagram
   participant Sch as Scan on main
@@ -339,7 +339,7 @@ flowchart TD
   N --> O
 ```
 
-## B11. State diagram — incident
+## B11. State diagram: incident
 ```mermaid
 stateDiagram-v2
   [*] --> Open: Critical/High finding on main
@@ -376,7 +376,7 @@ flowchart LR
 
 ---
 
-# PART C — ALGORITHMS AND DESIGN DETAILS
+# PART C: ALGORITHMS AND DESIGN DETAILS
 
 ## C1. Unified finding schema (JSON)
 ```json
@@ -472,7 +472,7 @@ M1 Auth and repo management · M2 GitHub integration (webhooks, checks, comments
 
 ---
 
-# PART D — TEST PLAN
+# PART D: TEST PLAN
 
 **Levels:** unit (normalizer, fingerprint, severity, comparison, incident rules), integration (webhook → scan → DB → PR comment), system (end-to-end on demo repo), security (signature check, sandbox), performance (scan time, concurrency), usability (first-use time), evaluation (benchmarks).
 **Tools:** JUnit 5 + Mockito (backend), Testcontainers (Postgres/Redis), Jest/Playwright (frontend), Postman/Newman (API), GitHub test repo.

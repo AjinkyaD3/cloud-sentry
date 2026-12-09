@@ -1,4 +1,4 @@
-## 🛡️ CloudSentry scan — commit `4f723c3`
+## 🛡️ CloudSentry scan: commit `14809eb`
 **Check result: ✅ PASSED** · 0 new · 6 existing · 3 fixed
 
 No new findings introduced by this change. 🎉

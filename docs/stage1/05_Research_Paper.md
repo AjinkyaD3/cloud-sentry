@@ -1,8 +1,8 @@
-# Deliverable 5 — Research Paper 1 (Semester I: literature survey + design)
+# Deliverable 5: Research Paper 1 (Semester I: literature survey + design)
 
-> **Status:** full draft text, ready to paste into the venue's template (IEEE two-column or the journal's format). Figures are in `../images/`. Reference numbers match the report (`06_Project_Report.md`); renumber in order of appearance if the template requires it. Items marked **[verify]** must be checked against the source before submission. The paper reports **no experimental results** — it is the Semester I (survey + design) paper; results go into the Semester II paper.
+> **Status:** full draft text, ready to paste into the venue's template (IEEE two-column or the journal's format). Figures are in `../images/`. Reference numbers match the report (`06_Project_Report.md`); renumber in order of appearance if the template requires it. Items marked **[verify]** must be checked against the source before submission. The paper reports **no experimental results**, it is the Semester I (survey + design) paper; results go into the Semester II paper.
 
-**Venue:** choose with the guide; at least one of the two papers must be in a UGC-CARE journal. Avoid pay-to-publish journals with instant acceptance. Run the plagiarism check on the paper and the report (department threshold — confirm).
+**Venue:** choose with the guide; at least one of the two papers must be in a UGC-CARE journal. Avoid pay-to-publish journals with instant acceptance. Run the plagiarism check on the paper and the report (department threshold, confirm).
 
 **Authors:** Ajinkya Dhotre, Soham Kulkarni, Vedant Gunjal, Avadhut Noola, Prof. [Guide]
 **Affiliation:** Department of Information Technology, Sinhgad College of Engineering, Pune, India
@@ -13,7 +13,7 @@
 # CloudSentry: A Unified Cloud-Based Framework for Vulnerability Detection, AI-Assisted Remediation Guidance and Incident Tracking in Software Repositories
 
 ## Abstract
-Modern software depends on open-source libraries and continuous delivery, which widens exposure to vulnerabilities. Static application security testing (SAST) and software composition analysis (SCA) tools are widely available, yet their output is hard to act on, split across separate tools, and rarely tracked until a fix is confirmed — especially in small teams without security specialists. This paper surveys recent work on SAST tool effectiveness, adoption barriers, AI-assisted detection and repair, and incident management, and identifies a gap between strong detection and weak remediation follow-up. We then present the design of CloudSentry, a cloud-based platform that runs open-source engines (Semgrep and Trivy) on repository events, normalizes and de-duplicates findings with stable fingerprints, generates plain-language explanations and fix suggestions with a large language model (with caching and secret redaction), gates pull requests only on newly introduced findings, and manages Critical and High findings as incidents with automatic closure and time-to-resolve measurement. We describe the architecture, data model and algorithms, report the status of an early prototype, and outline an evaluation on deliberately vulnerable applications. The design targets practical, low-cost vulnerability management for small development teams.
+Modern software depends on open-source libraries and continuous delivery, which widens exposure to vulnerabilities. Static application security testing (SAST) and software composition analysis (SCA) tools are widely available, yet their output is hard to act on, split across separate tools, and rarely tracked until a fix is confirmed, especially in small teams without security specialists. This paper surveys recent work on SAST tool effectiveness, adoption barriers, AI-assisted detection and repair, and incident management, and identifies a gap between strong detection and weak remediation follow-up. We then present the design of CloudSentry, a cloud-based platform that runs open-source engines (Semgrep and Trivy) on repository events, normalizes and de-duplicates findings with stable fingerprints, generates plain-language explanations and fix suggestions with a large language model (with caching and secret redaction), gates pull requests only on newly introduced findings, and manages Critical and High findings as incidents with automatic closure and time-to-resolve measurement. We describe the architecture, data model and algorithms, report the status of an early prototype, and outline an evaluation on deliberately vulnerable applications. The design targets practical, low-cost vulnerability management for small development teams.
 
 **Keywords:** SAST, software composition analysis, DevSecOps, vulnerability management, incident management, large language models, CI/CD, software supply chain security, GitHub App.
 
@@ -22,7 +22,7 @@ Modern software depends on open-source libraries and continuous delivery, which 
 ## I. INTRODUCTION
 Applications are now assembled from many third-party components, so the security of a project depends on code its authors did not write. An industry audit of 965 codebases reported that 86% contained open-source vulnerabilities and 81% contained high- or critical-risk ones [11]. At the same time, continuous integration and delivery (CI/CD) pipelines ship changes within hours, which has led to the DevSecOps practice of moving security checks earlier in the pipeline [6], [7].
 
-Automated tools support this practice. SAST tools inspect source code for insecure patterns, and SCA tools match dependencies against known vulnerabilities (CVEs). However, adoption in small teams and student projects remains low. Reviews of the literature report usability problems and false positives as recurring barriers [4], and tool-related challenges as the most frequent obstacle to DevSecOps adoption [6]. From our own experience we add three practical problems: reports are written for specialists rather than developers, code and dependency findings live in different tools, and detection stops at reporting — nobody tracks whether a serious issue was actually fixed.
+Automated tools support this practice. SAST tools inspect source code for insecure patterns, and SCA tools match dependencies against known vulnerabilities (CVEs). However, adoption in small teams and student projects remains low. Reviews of the literature report usability problems and false positives as recurring barriers [4], and tool-related challenges as the most frequent obstacle to DevSecOps adoption [6]. From our own experience we add three practical problems: reports are written for specialists rather than developers, code and dependency findings live in different tools, and detection stops at reporting, nobody tracks whether a serious issue was actually fixed.
 
 This paper makes the following contributions: (i) a survey and gap analysis of detection, adoption, AI-assisted remediation and incident management; (ii) a unified multi-engine architecture with fingerprint-based de-duplication and new/existing/fixed comparison between scans; (iii) an AI explanation layer with caching, redaction and guardrails; (iv) an incident lifecycle for security findings with automatic closure and MTTR measurement; and (v) an evaluation design on benchmark applications. The rest of the paper is organized as follows: Section II reviews related work, Section III presents the system design, Section IV describes the early prototype, Section V gives the evaluation plan, and Section VI concludes.
 
@@ -42,7 +42,7 @@ This paper makes the following contributions: (i) a survey and gap analysis of d
 
 **G. Industrial tools.** Table I compares the design goals of representative platforms. *(Vendor capabilities change; verify each cell on current documentation before submission.)*
 
-**TABLE I — Qualitative comparison of design goals**
+**TABLE I, Qualitative comparison of design goals**
 
 | Capability | SonarQube | Snyk | GitHub Adv. Security | CloudSentry (proposed) |
 |---|---|---|---|---|
@@ -114,7 +114,7 @@ The authors thank Prof. [Guide] and the Department of Information Technology, Si
 ## REFERENCES
 [1] Shimmi et al., "AI-based software vulnerability detection: a systematic literature review," arXiv:2506.10280, 2025. **[verify]**
 [2] Z. Li et al., "Comparison and evaluation on static application security testing (SAST) tools for Java," in *Proc. ESEC/FSE*, 2023, doi:10.1145/3611643.3616262.
-[3] Shiri Harzevili et al., "[exact title — verify]," *ACM Comput. Surv.*, vol. 57, no. 3, 2025, doi:10.1145/3699711.
+[3] Shiri Harzevili et al., "[exact title, verify]," *ACM Comput. Surv.*, vol. 57, no. 3, 2025, doi:10.1145/3699711.
 [4] Wadhams, Izurieta and Reinhold, "Barriers to using static application security testing (SAST) tools: a literature review," in *Proc. ASEW*, 2024, doi:10.1145/3691621.3694947.
 [5] B. Steenhoek et al., "Closing the gap: a user study on the real-world usefulness of AI-powered vulnerability detection and repair in the IDE," in *Proc. ICSE*, 2025, arXiv:2412.14306.
 [6] R. U. Rajapakse, M. Zahedi, M. A. Babar and H. Shen, "Challenges and solutions when adopting DevSecOps: a systematic review," arXiv:2103.08266.

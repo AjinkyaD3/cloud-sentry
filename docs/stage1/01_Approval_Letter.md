@@ -1,4 +1,4 @@
-# Deliverable 1 — Project Topic Approval Letter (paste into "Project Approval Letter_1.docx")
+# Deliverable 1: Project Topic Approval Letter (paste into "Project Approval Letter_1.docx")
 
 **To:** R&D, Department of Information Technology, Sinhgad College of Engineering, Pune
 **Subject:** Regarding approval of Project Domain and Project Title.

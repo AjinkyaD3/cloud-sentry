@@ -1,9 +1,9 @@
-# Deliverable 2 — Project Abstract page (paste into "1. Project Abstract.docx")
+# Deliverable 2: Project Abstract page (paste into "1. Project Abstract.docx")
 > Times New Roman 12, 1.5 spacing. Fill the header table: title, group no., guide, roll nos., names, domain (Cloud Computing / Cyber Security), platform (Web + Cloud: Spring Boot, Next.js, AWS). No tables/figures in the body.
 
-## ABSTRACT (ready to paste — ~290 words, Times New Roman 12, 1.5 spacing)
+## ABSTRACT (ready to paste: ~290 words, Times New Roman 12, 1.5 spacing)
 
-**Background.** Modern software depends heavily on open-source libraries and rapid release cycles, which increases exposure to security vulnerabilities and code-quality defects. Small teams and student projects usually lack a dedicated security engineer, so the output of existing scanners — dense identifiers and stack traces reported by separate tools — is often ignored, and serious issues remain unresolved.
+**Background.** Modern software depends heavily on open-source libraries and rapid release cycles, which increases exposure to security vulnerabilities and code-quality defects. Small teams and student projects usually lack a dedicated security engineer, so the output of existing scanners, dense identifiers and stack traces reported by separate tools, is often ignored, and serious issues remain unresolved.
 
 **Aim.** This project presents CloudSentry, a cloud-based platform that detects security issues in source code and project dependencies, explains each issue in plain language with a suggested fix, and manages serious findings as incidents until they are resolved.
 

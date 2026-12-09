@@ -1,4 +1,4 @@
-# CloudSentry — Stage I Content Pack (BE IT, SCOE Pune, 2026-27)
+# CloudSentry: Stage I Content Pack (BE IT, SCOE Pune, 2026-27)
 
 Keep-ready content for every Stage I deliverable. Copy any section into the college Word format (booklet, abstract, report, log book, PPT) when needed.
 
@@ -6,7 +6,7 @@ Keep-ready content for every Stage I deliverable. Copy any section into the coll
 **Product name:** CloudSentry
 **Team ("Builders"):** Ajinkya Dhotre, Soham Kulkarni, Vedant Gunjal, Avadhut Noola
 **Department / College:** Information Technology, Sinhgad College of Engineering, Pune (SPPU, B.E. 2019 Course)
-**Course:** 414460 / 414448 Project Phase I (Semester VII) — Term Work 50 marks
+**Course:** 414460 / 414448 Project Phase I (Semester VII), Term Work 50 marks
 
 ---
 
@@ -59,22 +59,22 @@ Keep-ready content for every Stage I deliverable. Copy any section into the coll
 - [ ] Booklet: Monthly Planning Sheet Sem I (`09`)
 - [ ] Log Book: cover page filled (group no., guide, 4 names/roll nos.) (`05`)
 - [ ] Log Book: weekly sheets from Week 1 to present, each signed by guide (`05`)
-- [ ] Project Topic Approval Letter / Abstract form — likely done at topic selection; confirm and keep a copy
+- [ ] Project Topic Approval Letter / Abstract form, likely done at topic selection; confirm and keep a copy
 
 ### B. Reviews
-- [ ] Review I presentation (scope) — PPT slides 1-11 in `04`
-- [ ] Review II presentation (design) — add slides 12-20 in `04`
+- [ ] Review I presentation (scope), PPT slides 1-11 in `04`
+- [ ] Review II presentation (design), add slides 12-20 in `04`
 - [ ] Remarks of committee recorded in the project diary/log book
 
 ### C. Main deliverables
-- [ ] Preliminary Project Report (draft in `02`, diagrams in `03`) — printed x2 + PDF
-- [ ] Plagiarism report for the report (open-source tool, e.g. Plagiarism Checker X / Quetext free / Duplichecker — confirm the one the department accepts)
+- [ ] Preliminary Project Report (draft in `02`, diagrams in `03`), printed x2 + PDF
+- [ ] Plagiarism report for the report (open-source tool, e.g. Plagiarism Checker X / Quetext free / Duplichecker, confirm the one the department accepts)
 - [ ] PPT final
 - [ ] Working demo: 3-4 modules (spec in `08`)
 - [ ] Paper 1 (draft in `06`) submitted; keep the submission acknowledgement
 
 ### D. Things to ask on 11 Dec (9:00 am, IT Seminar Hall)
-1. Group number and guide allotment — who is our guide?
+1. Group number and guide allotment, who is our guide?
 2. Are Review I and Review II still happening, and when? Exam date?
 3. Is the Semester I paper compulsory, and which journals/conferences count?
 4. Which plagiarism tool and what similarity limit?
@@ -86,8 +86,8 @@ Keep-ready content for every Stage I deliverable. Copy any section into the coll
 ## Open items / things to verify before submitting (do not skip)
 
 1. **Literature review citations** (Shimmi 2025, Li 2023, Shiri Harzevili 2024, Wadhams 2024, Steenhoek 2025): open each paper, confirm title, venue, year and what it actually claims. Fix the summaries if they differ. A panel can ask about any of them.
-2. **Statistics:** The old "84%" figure was from an older OSSRA edition and is **replaced**: use "86% of audited codebases contained open-source vulnerabilities, 81% had high- or critical-risk ones" — Black Duck OSSRA 2025 (965 codebases). Always write the edition year next to it. "91% of recent studies use AI" is from the Shimmi review. The earlier "3-4 weeks unpatched in small teams" claim has no source: **remove it**.
+2. **Statistics:** The old "84%" figure was from an older OSSRA edition and is **replaced**: use "86% of audited codebases contained open-source vulnerabilities, 81% had high- or critical-risk ones", Black Duck OSSRA 2025 (965 codebases). Always write the edition year next to it. "91% of recent studies use AI" is from the Shimmi review. The earlier "3-4 weeks unpatched in small teams" claim has no source: **remove it**.
 3. **Comparison table:** GitHub (Copilot Autofix), Snyk (DeepCode AI Fix) and SonarQube (AI CodeFix) now have AI fix features, so do not mark them "no". The honest differentiators are in `02` and `04`.
 4. **Title:** use the registered title with CloudSentry as the product name.
-5. **Names, roll numbers, guide name, group number** are placeholders `[...]` everywhere — fill on 11 Dec.
+5. **Names, roll numbers, guide name, group number** are placeholders `[...]` everywhere, fill on 11 Dec.
 6. **Log book:** only past entries that really happened are pre-filled (taken from the group chat). Do not backfill weeks where nothing happened; write what was actually done.

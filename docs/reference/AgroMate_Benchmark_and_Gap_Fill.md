@@ -1,6 +1,6 @@
-# 11 — AgroMate Benchmark (previous batch) and Gap-Fill for CloudSentry
+# 11: AgroMate Benchmark (previous batch) and Gap-Fill for CloudSentry
 
-> Source: the three files Samruddhi forwarded on 8 Dec 2026 — the IJSREM paper (Oct 2025), the 25-slide final PPT, and the 46-page final report. Used only as a **format and depth benchmark**. Do not copy wording.
+> Source: the three files Samruddhi forwarded on 8 Dec 2026, the IJSREM paper (Oct 2025), the 25-slide final PPT, and the 46-page final report. Used only as a **format and depth benchmark**. Do not copy wording.
 
 ## 1. What each AgroMate file actually is
 | File | What it is | Size/shape |
@@ -31,8 +31,8 @@
 | Algorithm comparison tables | 02 tool comparison | ⚠ make it a slide (see 3.1) |
 | Improvements + future scope slide | 04 slide 25 (brief) | ⚠ expand (see 3.3) |
 | Paper (IJSREM-style) | 06 | ⚠ shorten to their format (see 4) |
-| Publication certificates (appendix) | — | ⏳ after paper is published |
-| Results chapter | — | ⏳ Stage II (not needed now) |
+| Publication certificates (appendix) | N/A | ⏳ after paper is published |
+| Results chapter | N/A | ⏳ Stage II (not needed now) |
 | Plagiarism report | checklist | ⏳ run before submission |
 | Log book, booklet content | 05, 09 | ✅ |
 
@@ -76,12 +76,12 @@ Their paper is short (≈4 pages, IJSREM template) with: Title → Authors/affil
 
 ## 6. Final Stage I readiness checklist (what to have by review/submission)
 **Documents**
-- [x] Abstract, problem statement, objectives, scope — file 01
-- [x] Report Ch.1–7 text, SRS, design, diagrams, test cases — files 02, 03, 10
-- [x] PPT content (26 slides) + the 3 extra slides above — files 04, 11
-- [x] Log book + booklet text — files 05, 09
-- [x] Viva Q&A — file 07
-- [x] Paper draft — file 06 (trim per section 4)
+- [x] Abstract, problem statement, objectives, scope, file 01
+- [x] Report Ch.1–7 text, SRS, design, diagrams, test cases, files 02, 03, 10
+- [x] PPT content (26 slides) + the 3 extra slides above, files 04, 11
+- [x] Log book + booklet text, files 05, 09
+- [x] Viva Q&A, file 07
+- [x] Paper draft, file 06 (trim per section 4)
 - [ ] Fill real values: names, roll numbers, group number (after 11 Dec 9:00 am), guide, HOD, dates
 - [ ] Render the Mermaid diagrams to images and number them (Fig. 1…11)
 - [ ] Build the PPT file from file 04 (and put in the department template)

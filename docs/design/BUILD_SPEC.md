@@ -1,7 +1,7 @@
-# Deliverable 9 — Plan, team split and build spec (for Claude Code / Codex)
+# Deliverable 9: Plan, team split and build spec (for Claude Code / Codex)
 
 
-# PART A — PROJECT PLAN
+# PART A: PROJECT PLAN
 
 ## A1. Team structure (suggested; swap by comfort)
 | Member | Primary responsibility | Also |
@@ -15,7 +15,7 @@ Everyone: test cases for their module, 10-minute walkthrough of their own code b
 ## A2. Schedule (Gantt, weeks from 8 Dec 2026; compress to the real exam date)
 ```mermaid
 gantt
-  title CloudSentry — Stage I plan
+  title CloudSentry Stage I plan
   dateFormat  YYYY-MM-DD
   axisFormat  %d %b
   section Paperwork
@@ -57,7 +57,7 @@ Review III (week 6, 50% implementation, partial results) → Review IV (week 10,
 
 ---
 
-# PART B — BUILD SPEC (copy into repo root as `AGENTS.md` / `CLAUDE.md`)
+# PART B: BUILD SPEC (copy into repo root as `AGENTS.md` / `CLAUDE.md`)
 
 > Purpose: let four people use Claude Code / Codex on separate folders without breaking each other's work. Edit freely; commit changes via PR.
 

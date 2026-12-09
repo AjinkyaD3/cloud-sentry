@@ -1,4 +1,4 @@
-# AGENTS.md — instructions for Claude Code / Codex
+# AGENTS.md: instructions for Claude Code / Codex
 
 **Project:** CloudSentry (final-year project). Read `README.md`, then `docs/design/PROJECT_CORE.md`, `docs/design/SRS_AND_DESIGN.md`, `docs/design/BUILD_SPEC.md`.
 

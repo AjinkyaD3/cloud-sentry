@@ -1,4 +1,4 @@
-# 10 — Extended Detail (verified literature, sample data, prompts, templates, wireframes, tests)
+# 10: Extended Detail (verified literature, sample data, prompts, templates, wireframes, tests)
 
 > Add-on to files 01–09. Items marked **[verify]** must be checked against the original paper before printing in the report. Everything else was checked against the source page while preparing this pack.
 
@@ -25,26 +25,26 @@
 
 **[5] Steenhoek et al., ICSE 2025 (arXiv 2412.14306).** A study of 17 Microsoft developers using DeepVulGuard (IDE tool: detect, explain, repair). Promising but not yet practical due to false positives and fixes that do not apply. *So what:* our AI layer explains and suggests, never auto-applies, and every suggestion is labelled "AI-generated, review before use".
 
-**[6] Rajapakse, Zahedi, Babar, Shen — "Challenges and solutions when adopting DevSecOps: a systematic review" (2022; arXiv 2103.08266).** SLR of 52 peer-reviewed studies; tool-related challenges and solutions were the most frequently reported. *So what:* tooling friction is the main obstacle, so CloudSentry installs as a GitHub App with no pipeline edits.
+**[6] Rajapakse, Zahedi, Babar, Shen, "Challenges and solutions when adopting DevSecOps: a systematic review" (2022; arXiv 2103.08266).** SLR of 52 peer-reviewed studies; tool-related challenges and solutions were the most frequently reported. *So what:* tooling friction is the main obstacle, so CloudSentry installs as a GitHub App with no pipeline edits.
 
-**[7] Saleh, Madhavji, Steinbacher — "A Systematic Literature Review on CI/CD for Secure Cloud Computing" (arXiv 2506.08055, 2025).** Reviews tools and challenges of securing CI/CD in the cloud (e.g., unauthorised access, weak authentication, image manipulation) and notes research gaps in how tools address them. *So what:* we protect our own pipeline: GitHub App least-privilege permissions, secret redaction, sandboxed workers.
+**[7] Saleh, Madhavji, Steinbacher, "A Systematic Literature Review on CI/CD for Secure Cloud Computing" (arXiv 2506.08055, 2025).** Reviews tools and challenges of securing CI/CD in the cloud (e.g., unauthorised access, weak authentication, image manipulation) and notes research gaps in how tools address them. *So what:* we protect our own pipeline: GitHub App least-privilege permissions, secret redaction, sandboxed workers.
 
-**[8] Du et al. — "Reducing False Positives in Static Bug Detection with LLMs: An Empirical Study in Industry" (Fudan University & Tencent, arXiv 2601.18844).** First broad empirical study of LLM-based false-alarm reduction in an industrial setting; hybrid LLM + static analysis approaches reportedly eliminate 94–98% of false positives with high recall, with limitations noted. **[verify exact wording and venue].** *So what:* supports using an LLM as a second-opinion layer on scanner output.
+**[8] Du et al., "Reducing False Positives in Static Bug Detection with LLMs: An Empirical Study in Industry" (Fudan University & Tencent, arXiv 2601.18844).** First broad empirical study of LLM-based false-alarm reduction in an industrial setting; hybrid LLM + static analysis approaches reportedly eliminate 94–98% of false positives with high recall, with limitations noted. **[verify exact wording and venue].** *So what:* supports using an LLM as a second-opinion layer on scanner output.
 
-**[9] Xiong & Zhang — "Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering" (arXiv 2601.22952, 2026).** Compares three LLM-agent frameworks for filtering SAST false positives; reports up to 93.3% FP identification on CodeQL alerts in a real-world dataset and concludes agents are powerful but non-uniform, with cost and model choice mattering. *So what:* keep LLM use optional, cached by fingerprint, and cost-limited.
+**[9] Xiong & Zhang, "Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering" (arXiv 2601.22952, 2026).** Compares three LLM-agent frameworks for filtering SAST false positives; reports up to 93.3% FP identification on CodeQL alerts in a real-world dataset and concludes agents are powerful but non-uniform, with cost and model choice mattering. *So what:* keep LLM use optional, cached by fingerprint, and cost-limited.
 
-**[10] ZeroFalse — "Improving Precision in Static Analysis with LLMs" (arXiv 2510.02534, 2025).** Treats analyzer output as structured input, enriches it with traces and CWE knowledge, then lets an LLM adjudicate. *So what:* matches our design of giving the LLM the normalised finding + code context + CWE, not raw code dumps.
+**[10] ZeroFalse, "Improving Precision in Static Analysis with LLMs" (arXiv 2510.02534, 2025).** Treats analyzer output as structured input, enriches it with traces and CWE knowledge, then lets an LLM adjudicate. *So what:* matches our design of giving the LLM the normalised finding + code context + CWE, not raw code dumps.
 
-**[11] Microsoft Research — "How to Fight Production Incidents? An Empirical Study on a Large-scale Cloud Service" (ACM SoCC 2022).** Studies hundreds of high-severity incidents and postmortems in a large cloud service. *So what:* grounds the idea that incidents need a defined lifecycle and postmortem-style data.
+**[11] Microsoft Research, "How to Fight Production Incidents? An Empirical Study on a Large-scale Cloud Service" (ACM SoCC 2022).** Studies hundreds of high-severity incidents and postmortems in a large cloud service. *So what:* grounds the idea that incidents need a defined lifecycle and postmortem-style data.
 
 **[12] Incident-triage study (Microsoft Research, camera-ready 2019).** Empirical study of incident triage in 20 large-scale online services; wrong first assignment slows resolution. **[verify authors/venue].** *So what:* our incident engine auto-assigns owner = last committer/CODEOWNERS and shows who must act.
 
-**[13] AutoTSG (arXiv 2205.13457).** Finds mean time-to-mitigate ≈19 h without a troubleshooting guide versus ≈13 h with one linked. *So what:* analogous to attaching an AI remediation guide to every incident. (Different domain — operational incidents — so we cite it as an analogy, not as proof for security findings.)
+**[13] AutoTSG (arXiv 2205.13457).** Finds mean time-to-mitigate ≈19 h without a troubleshooting guide versus ≈13 h with one linked. *So what:* analogous to attaching an AI remediation guide to every incident. (Different domain, operational incidents, so we cite it as an analogy, not as proof for security findings.)
 
 **[14] Black Duck OSSRA 2025.** 965 audited codebases; 86% contained open-source vulnerabilities; 81% contained high- or critical-risk ones. Industry report, cite edition year.
 
 ### A.3 Gap statement (use verbatim in Ch. 2 and the paper)
-> Existing work either evaluates scanners (Li et al.), studies why developers avoid them (Wadhams et al.; Rajapakse et al.), or proposes AI to detect, explain or repair (Steenhoek et al.; LLM false-positive filtering studies). Incident-management research addresses operational outages. We found no lightweight, open tooling that combines multi-engine scanning, AI explanation, PR-time feedback and incident-style lifecycle tracking for small teams. CloudSentry targets that combination. *(Phrase as "we did not find" — do not claim "no such system exists".)*
+> Existing work either evaluates scanners (Li et al.), studies why developers avoid them (Wadhams et al.; Rajapakse et al.), or proposes AI to detect, explain or repair (Steenhoek et al.; LLM false-positive filtering studies). Incident-management research addresses operational outages. We found no lightweight, open tooling that combines multi-engine scanning, AI explanation, PR-time feedback and incident-style lifecycle tracking for small teams. CloudSentry targets that combination. *(Phrase as "we did not find", do not claim "no such system exists".)*
 
 ---
 
@@ -99,8 +99,8 @@ Command used by the worker: `trivy fs --format json --output trivy.json <repo_pa
 | category | SAST | SCA (or IaC/secret by Class) |
 | rule_id | `check_id` | `VulnerabilityID` |
 | file_path | `path` | `Target` |
-| line_start / line_end | `start.line` / `end.line` | — (manifest-level) |
-| package, version, fixed_version | — | `PkgName`, `InstalledVersion`, `FixedVersion` |
+| line_start / line_end | `start.line` / `end.line` |, (manifest-level) |
+| package, version, fixed_version | N/A | `PkgName`, `InstalledVersion`, `FixedVersion` |
 | cwe | `extra.metadata.cwe` | from CVE data if present |
 | raw_severity | `extra.severity` | `Severity` |
 | severity (unified) | ERROR→High, WARNING→Medium, INFO→Low; raise to Critical only if CWE in critical list or rule metadata says so | direct (CRITICAL/HIGH/MEDIUM/LOW) |
@@ -143,7 +143,7 @@ Return JSON: {"what_is_wrong": "...(≤60 words)", "why_it_matters": "...(≤50 
 1. Redact secrets/tokens/keys from the snippet before sending (regex + entropy check).
 2. Cache by fingerprint → same finding never billed twice.
 3. Validate JSON; if invalid or empty → fall back to a static template using the rule's own message.
-4. Label every output "AI-generated suggestion — review before applying".
+4. Label every output "AI-generated suggestion, review before applying".
 5. Per-repo daily call cap (e.g., 200) and timeout (15 s).
 6. Never auto-commit fixes.
 7. Log prompt hash, model name, latency, tokens (for the cost table in the evaluation).
@@ -162,7 +162,7 @@ Return JSON: {"what_is_wrong": "...(≤60 words)", "why_it_matters": "...(≤50 
 
 ### E.1 PR comment
 ```
-🛡️ CloudSentry scan — commit abc1234
+🛡️ CloudSentry scan commit abc1234
 Result: ❌ 2 new findings (1 High, 1 Medium) · 5 existing · 3 fixed
 
 | Severity | Where | Issue |
@@ -174,7 +174,7 @@ Result: ❌ 2 new findings (1 High, 1 Medium) · 5 existing · 3 fixed
 Mark as false positive · View in dashboard
 ```
 ### E.2 Incident email
-Subject: `[CloudSentry] HIGH incident opened — <repo> (default branch)`
+Subject: `[CloudSentry] HIGH incident opened, <repo> (default branch)`
 Body: repo, branch, finding title, file/line, first seen, owner, link to incident, one-line fix hint, "reply not monitored".
 ### E.3 Auto-resolve note
 "Finding no longer present in commit <sha>. Incident auto-resolved. MTTR: 2 d 4 h."
@@ -182,13 +182,13 @@ Body: repo, branch, finding title, file/line, first seen, owner, link to inciden
 ---
 
 ## F. UI Wireframes (text)
-1. **Login / Connect** — "Sign in with GitHub", list of installable repos.
-2. **Overview** — cards: Security score, Open incidents, New this week, MTTR; line chart of open findings over time; repo table (score, critical, high).
-3. **Repo page** — tabs: Findings | Incidents | Scans | Settings. Filter bar: severity, category, status, branch.
-4. **Finding detail** — header (severity, rule, CWE), code snippet with highlighted lines, AI explanation panel, status buttons (Acknowledge / False positive / Resolved), history timeline.
-5. **Incident board** — three columns Open → Acknowledged → Resolved with age badges.
-6. **Scan history** — table: commit, trigger, duration, new/existing/fixed counts, status.
-7. **Settings** — severity threshold for failing checks, email recipients, AI on/off, ignore paths.
+1. **Login / Connect**, "Sign in with GitHub", list of installable repos.
+2. **Overview**, cards: Security score, Open incidents, New this week, MTTR; line chart of open findings over time; repo table (score, critical, high).
+3. **Repo page**, tabs: Findings | Incidents | Scans | Settings. Filter bar: severity, category, status, branch.
+4. **Finding detail**, header (severity, rule, CWE), code snippet with highlighted lines, AI explanation panel, status buttons (Acknowledge / False positive / Resolved), history timeline.
+5. **Incident board**, three columns Open → Acknowledged → Resolved with age badges.
+6. **Scan history**, table: commit, trigger, duration, new/existing/fixed counts, status.
+7. **Settings**, severity threshold for failing checks, email recipients, AI on/off, ignore paths.
 Accessibility notes: colour + icon for severity (not colour alone); keyboard navigation; responsive down to tablet.
 
 ---

@@ -1,23 +1,23 @@
-# CloudSentry — Cloud-Based Incident and Issue Detectors Platform
+# CloudSentry: Cloud-Based Incident and Issue Detectors Platform
 
-Early **prototype** (Stage I, B.E. IT, Sinhgad College of Engineering, Pune — team *Builders*).
+Early **prototype** (Stage I, B.E. IT, Sinhgad College of Engineering, Pune, team *Builders*).
 
 CloudSentry watches a code repository, **detects** vulnerabilities (code, dependencies, secrets), **explains** how to fix them, comments only on **new** problems in a pull request, and **tracks serious findings as incidents** until they are fixed.
 
 ## What this prototype does today (runs locally, no GitHub needed)
 | Stage | Status |
 |---|---|
-| SAST scan | ✅ real — Semgrep with our local rules (`rules/rules.yml`) |
-| Dependency (SCA) scan | 🟡 stand-in — small bundled advisory list (`rules/advisories.json`); real version = Trivy/OSV |
-| Secret scan | 🟡 stand-in — regex; real version = Gitleaks |
-| Normalizer + fingerprint + dedup | ✅ real (`cloudsentry/core.py`) — survives line shifts/whitespace edits |
+| SAST scan | ✅ real, Semgrep with our local rules (`rules/rules.yml`) |
+| Dependency (SCA) scan | 🟡 stand-in, small bundled advisory list (`rules/advisories.json`); real version = Trivy/OSV |
+| Secret scan | 🟡 stand-in, regex; real version = Gitleaks |
+| Normalizer + fingerprint + dedup | ✅ real (`cloudsentry/core.py`), survives line shifts/whitespace edits |
 | New / Existing / Fixed comparison | ✅ real |
 | Security score, severity mapping | ✅ real |
 | Incident engine (Open → Acknowledged → Resolved, reopen, MTTR) | ✅ real (`cloudsentry/store.py`, SQLite) |
 | AI explanations | 🟡 offline templates by default; uses Claude API if `ANTHROPIC_API_KEY` is set (cached by fingerprint, secrets redacted) |
 | PR comment + pass/fail check | ✅ generated as Markdown (not yet posted to GitHub) |
 | Dashboard | ✅ static HTML (`demo/dashboard.html`) |
-| GitHub App / webhooks / queue / workers / Postgres / Next.js | ❌ not built yet — see `docs/design/BUILD_SPEC.md` |
+| GitHub App / webhooks / queue / workers / Postgres / Next.js | ❌ not built yet, see `docs/design/BUILD_SPEC.md` |
 
 ## Run it
 ```bash
@@ -32,9 +32,9 @@ python -m cloudsentry.cli path/to/repo --html report.html --pr-comment pr.md
 Exit code is `1` when a NEW finding is High or Critical (i.e., the PR check would fail).
 
 ### Demo story (`demo/make_demo.py`)
-1. **Commit 1** — vulnerable app: SQL injection, `eval`, shell injection, hard-coded password, weak hash, debug mode, 3 vulnerable dependencies → 9 findings, 7 incidents opened, score 0.
-2. **Commit 2** — dev fixes SQLi + `eval` but adds a YAML issue and leaks an AWS key → comment shows only the **2 new** findings; 2 incidents auto-resolve, 2 open.
-3. **Commit 3** — key removed, dependencies upgraded → 3 more incidents resolve; MTTR computed.
+1. **Commit 1**, vulnerable app: SQL injection, `eval`, shell injection, hard-coded password, weak hash, debug mode, 3 vulnerable dependencies → 9 findings, 7 incidents opened, score 0.
+2. **Commit 2**, dev fixes SQLi + `eval` but adds a YAML issue and leaks an AWS key → comment shows only the **2 new** findings; 2 incidents auto-resolve, 2 open.
+3. **Commit 3**, key removed, dependencies upgraded → 3 more incidents resolve; MTTR computed.
 
 ## Repo layout
 ```
