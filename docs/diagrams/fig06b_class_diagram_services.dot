@@ -1,0 +1,15 @@
+digraph G { rankdir=LR; graph [fontname="Times-Roman", nodesep=0.12, ranksep=0.35, pad=0.1]; 
+node [shape=plaintext, fontname="Times-Roman", fontsize=11]; edge [fontname="Times-Roman", fontsize=9, arrowsize=0.7];
+ScannerAdapter [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#e6e6e6"><tr><td><i>«interface»</i><br/><b>ScannerAdapter</b></td></tr><hr/><tr><td align="left">run(path) : RawResult<br align="left"/></td></tr></table>>];
+SemgrepAdapter [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>SemgrepAdapter</b></td></tr></table>>];
+TrivyAdapter [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>TrivyAdapter</b></td></tr></table>>];
+Normalizer [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>Normalizer</b></td></tr><hr/><tr><td align="left">normalize(RawResult)<br align="left"/></td></tr></table>>];
+FingerprintService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>FingerprintService</b></td></tr><hr/><tr><td align="left">compute(Finding)<br align="left"/></td></tr></table>>];
+ExplanationService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>ExplanationService</b></td></tr><hr/><tr><td align="left">explain(Finding)<br align="left"/></td></tr></table>>];
+PrBot [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>PrBot</b></td></tr><hr/><tr><td align="left">comment(Scan)<br align="left"/>setStatus(Scan)<br align="left"/></td></tr></table>>];
+Scan [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>Scan</b></td></tr></table>>];
+Explanation [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>Explanation</b></td></tr></table>>];
+SemgrepAdapter->ScannerAdapter [arrowhead=empty, style=dashed]; TrivyAdapter->ScannerAdapter [arrowhead=empty, style=dashed];
+Normalizer->ScannerAdapter [style=dashed, arrowhead=vee, label="uses"]; Normalizer->FingerprintService [style=dashed, arrowhead=vee, label="uses"];
+ExplanationService->Explanation [style=dashed, arrowhead=vee, label="creates"]; PrBot->Scan [style=dashed, arrowhead=vee, label="reads"];
+}

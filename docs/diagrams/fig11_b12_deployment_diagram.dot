@@ -1,0 +1,7 @@
+digraph G { rankdir=TB; graph [fontname="Times-Roman", fontsize=11, nodesep=0.25, ranksep=0.3, pad=0.1, compound=true]; node [fontname="Times-Roman", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f2f2f2", margin="0.12,0.06"]; edge [fontname="Times-Roman", fontsize=10];
+B[label="Browser (Developer / Admin)"];
+subgraph cluster_v { label="Vercel"; style=dashed; FE[label="Next.js Dashboard"]; }
+subgraph cluster_ec2 { label="AWS EC2 (Docker host)"; style=dashed; BE[label="Spring Boot API\n(orchestrator, PR bot,\nincident engine)"]; R[label="Redis queue", shape=cylinder]; WK[label="Docker scan workers\n(Semgrep, Trivy, Gitleaks)"]; }
+subgraph cluster_rds { label="AWS RDS"; style=dashed; PG[label="PostgreSQL", shape=cylinder]; }
+GH[label="GitHub API\nand webhooks", fillcolor="#e6e6e6"]; LLM[label="Claude API", fillcolor="#e6e6e6"];
+B->FE[label="HTTPS"]; FE->BE[label="REST / JWT"]; BE->R; R->WK; BE->PG[label="JDBC"]; BE->GH[dir=both,label="HTTPS"]; BE->LLM[label="HTTPS"]; WK->GH[label="clone", style=dashed]; }

@@ -9,6 +9,7 @@
 | `03_PPT_Content.md` | Review PPT in the department template | Review I wk 6 / Review II wk 10 |
 | `04_Log_Book.md` | Project Log Book (.docx) + cover | Weekly; guide verifies wk 11 |
 | `05_Research_Paper.md` | Paper 1 (journal template) | Semester I |
+| `CloudSentry_Stage1_Project_Report.docx/.pdf` | **Final formatted Stage I report (SCOE format, 57 pages)** — fill guide name, seat numbers; update names if changed | Week 12 |
 | `06_Project_Report.md` | Preliminary report (department format) — Ch. 1–7, SRS, design, diagrams | Week 12 |
 | `07_Booklet_Content.md` | Project Booklet pages | As pages come due |
 | `08_Viva_QA.md` | Revision for reviews and external exam | Before reviews |

@@ -1,0 +1,8 @@
+digraph G { rankdir=TB; graph [fontname="Times-Roman", fontsize=11, nodesep=0.3, ranksep=0.22, pad=0.1]; node [fontname="Times-Roman", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f2f2f2", margin="0.12,0.06"]; edge [fontname="Times-Roman", fontsize=10];
+Dev[label="Developer"]; GH[label="GitHub\n(webhooks, checks, PR comments)"];
+API[label="Spring Boot API\nOrchestrator"]; Q[label="Redis Queue", shape=cylinder];
+W[label="Docker Scan Workers\n(Semgrep, Trivy, Gitleaks)"]; N[label="Normalizer + Dedup\n(fingerprint, compare)"];
+DB[label="PostgreSQL", shape=cylinder]; AI[label="AI Explanation Service\n(Claude API, cache)"];
+INC[label="Incident Engine"]; AL[label="Email / Slack alerts"]; BOT[label="PR Bot\n(comment + status check)"]; UI[label="Next.js Dashboard"];
+Dev->GH[label="push / PR"]; GH->API[label="webhook"]; API->Q; Q->W; W->N[label="raw results"]; N->DB; N->AI[label="new findings"]; AI->DB[label="explanations"];
+DB->INC; INC->AL; API->BOT; BOT->GH[label="comment / status"]; DB->API[label="read"]; API->UI[dir=both]; }

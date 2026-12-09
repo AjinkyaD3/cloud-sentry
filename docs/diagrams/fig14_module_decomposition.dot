@@ -1,0 +1,14 @@
+digraph G { rankdir=TB; graph [fontname="Times-Roman", fontsize=11, nodesep=0.3, ranksep=0.3, pad=0.1]; node [fontname="Times-Roman", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f2f2f2", margin="0.12,0.06"]; edge [fontname="Times-Roman", fontsize=10]; node [shape=box, style="filled", fillcolor="#f2f2f2", width=2.6, margin="0.12,0.08"];
+M1[label="M1  Authentication and\nRepository Management\nGitHub OAuth, repos, roles, policy"];
+M2[label="M2  GitHub Integration\nwebhooks, Checks API,\nPR comments"];
+M3[label="M3  Scan Orchestration\nand Workers\nqueue, Docker, Semgrep, Trivy"];
+M4[label="M4  Normalization and\nComparison\nschema, fingerprint, new/fixed"];
+M5[label="M5  AI Explanation Service\nredaction, prompt, cache"];
+M6[label="M6  Incident Engine\nand Alerts\nlifecycle, MTTR, email/Slack"];
+M7[label="M7  Dashboard and Reports\nNext.js UI, REST API, export"];
+M8[label="M8  Deployment and DevOps\nDocker, AWS, Vercel, CI"];
+{rank=same; M1; M2} {rank=same; M3; M4} {rank=same; M5; M6} {rank=same; M7; M8}
+M1->M3 [style=invis]; M2->M4 [style=invis]; M3->M5 [style=invis]; M4->M6 [style=invis]; M5->M7 [style=invis]; M6->M8 [style=invis];
+M2->M3 [constraint=false, label=" event"]; M3->M4 [constraint=false, label=" raw results"]; M4->M5 [constraint=false];
+M5->M6 [constraint=false]; M6->M7 [constraint=false];
+M1->M2 [constraint=false, style=dashed, label=" auth"]; M8->M7 [constraint=false, style=dashed, dir=none]; }

@@ -1,0 +1,6 @@
+digraph G { rankdir=TB; graph [fontname="Times-Roman", fontsize=11, nodesep=0.1, ranksep=0.3, pad=0.1, compound=true]; node [fontname="Times-Roman", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f2f2f2", margin="0.08,0.05"]; edge [fontname="Times-Roman", fontsize=10];
+F[label="Raw finding"]; N[label="Normalize path and snippet\n(whitespace, case of path)"]; K[label="Category?", shape=diamond];
+H1[label="SAST, Secret, IaC:\nsha256(rule_id |\npath | hash(snippet))"]; H2[label="SCA:\nsha256(CVE | package |\nmanifest path)"];
+FP[label="Fingerprint", shape=cylinder]; PREV[label="Fingerprints of\nbase-branch scan", shape=cylinder]; C[label="In base-branch scan?", shape=diamond];
+NEW[label="NEW\nshown in PR comment"]; EX[label="EXISTING\nnot repeated"]; G1[label="Missing in current scan?", shape=diamond]; FIX[label="FIXED\nincident auto-resolves"];
+F->N->K; K->H1[label="code"]; K->H2[label="dependency"]; H1->FP; H2->FP; FP->C; PREV->C; C->NEW[label="No"]; C->EX[label="Yes"]; PREV->G1; G1->FIX[label="Yes"]; }
