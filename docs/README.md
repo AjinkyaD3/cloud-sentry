@@ -7,6 +7,7 @@
 | `01_Approval_Letter.md` | Project Approval Letter (.docx from college) | Now (group no. after 11 Dec) |
 | `02_Abstract_Page.md` | Project Abstract (.docx) + booklet abstract page | After guide confirmed |
 | `03_PPT_Content.md` | Review PPT in the department template | Review I wk 6 / Review II wk 10 |
+| `CloudSentry_Stage1_Log_Book.docx/.pdf` | **Project Log Book (cover, 19 weekly sheets, review remarks diary)**, first draft by Vedant; fill group no., guide, roll numbers; get guide signatures weekly | Weekly; guide verifies wk 11 |
 | `04_Log_Book.md` | Project Log Book (.docx) + cover | Weekly; guide verifies wk 11 |
 | `05_Research_Paper.md` | Paper 1 (journal template) | Semester I |
 | `CloudSentry_Stage1_Project_Report.docx/.pdf` | **Final formatted Stage I report (SCOE format, SPPU Stage I chapter order, 59 pages, page border)**, fill guide name, seat numbers; confirm HOD and Principal names | Week 12 |
