@@ -5,10 +5,10 @@ Early **prototype** (Stage I, B.E. IT, Sinhgad College of Engineering, Pune, tea
 CloudSentry watches a code repository, **detects** vulnerabilities (code, dependencies, secrets), **explains** how to fix them, comments only on **new** problems in a pull request, and **tracks serious findings as incidents** until they are fixed.
 
 ## Run the demo (Stage I)
-**One command** (Windows: double-click or run `run_demo.bat`; Linux/macOS: `./run_demo.sh`). It installs the Python deps, runs the
+**One command** (Windows PowerShell: `.un_demo.bat` — note the `.\`; or double-click it; Linux/macOS: `./run_demo.sh`). It installs the Python deps, runs the
 3-commit demo story from `demo/story.py` through the real scanners (~40 s), and opens the web app at http://127.0.0.1:5000.
 
-**Login:** `demo@cloudsentry.dev` / `demo123` &nbsp;·&nbsp; `run_demo.bat quick` reuses existing demo data.
+**Login:** `demo@cloudsentry.dev` / `demo123` &nbsp;·&nbsp; `.un_demo.bat quick` reuses existing demo data.
 Check what is real on your machine: `python -m cloudsentry.doctor`.
 
 | Part | Real | Fallback (shown as STAND-IN in the UI) |
@@ -24,7 +24,11 @@ On Windows the scanners run inside WSL Ubuntu (`~/.local/bin`: `pip3 install --u
 see `DECISIONS.md` D3. First Trivy run downloads its vulnerability DB (needs internet once). Demo walkthrough and viva answers: `DEMO_SCRIPT.md`.
 Scope vs the report: `docs/DEMO_SCOPE.md`. Tests: `python -m pytest -q tests`.
 
-## What this prototype does today (runs locally, no GitHub needed)
+### Milestone status (honest)
+- **M1 (Flask demo, tag `demo-m1`) — working and verified in a browser.** This is the demo to present. Results: `TEST_RESULTS.md`; screenshots: `docs/images/ui10…ui17`.
+- **M2 (Spring Boot / Redis / PostgreSQL / Docker workers / Next.js) — not started: blocked on Docker** (not installed on the dev machine, so docker-compose could not be run or verified). It remains the Stage II architecture in the report; see `docs/design/BUILD_SPEC.md`.
+
+## Prototype status table (Stage I)
 | Stage | Status |
 |---|---|
 | SAST scan | ✅ real, Semgrep with our local rules (`rules/rules.yml`) |

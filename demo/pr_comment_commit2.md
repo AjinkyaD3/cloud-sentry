@@ -1,4 +1,4 @@
-## 🛡️ CloudSentry scan: commit `8714f86`
+## 🛡️ CloudSentry scan: commit `824b332`
 **Check result: ❌ FAILED** · 2 new · 18 existing · 2 fixed
 
 | Severity | Where | Issue |

@@ -93,3 +93,21 @@ def test_rel_path_handles_wsl_native_and_relative_forms():
     assert engines.rel_path(r"C:\Users\x\proj\src\app.py", repo, r"C:\Users\x\proj") == "src/app.py"
     assert engines.rel_path("/mnt/c/Users/x/proj/src/app.py", repo, "/mnt/c/Users/x/proj") == "src/app.py"
     assert engines.rel_path("src/app.py", repo, "/mnt/c/Users/x/proj") == "src/app.py"
+
+
+def test_trivy_retries_with_cached_db_when_refresh_fails(tmp_path, monkeypatch):
+    """Exam hall without internet: first Trivy run fails to refresh its DB, second uses --skip-db-update."""
+    import json as _json, types
+    calls = []
+    monkeypatch.setattr(engines.tools, "available", lambda t: True)
+    monkeypatch.setattr(engines.tools, "to_tool_path", lambda t, p: str(p))
+    monkeypatch.setattr(engines.tools, "version", lambda t: "0.0")
+    def fake_run(tool, args, timeout=0):
+        calls.append(args)
+        return types.SimpleNamespace(stdout="" if "--skip-db-update" not in args else _json.dumps(TRIVY), stderr="")
+    monkeypatch.setattr(engines.tools, "run", fake_run)
+    monkeypatch.delenv("CS_TRIVY_OFFLINE", raising=False)
+    info = {}
+    raw = engines.run_trivy(tmp_path, info)
+    assert len(calls) == 2 and "--skip-db-update" in calls[1]
+    assert raw and info["sca"]["real"] is True and "cached" in info["sca_note"]

@@ -123,19 +123,26 @@ def parse_trivy(data: dict):
 
 
 def run_trivy(repo: Path, info=None):
+    """Real Trivy. Tries a normal run (refreshes its DB if due); if that fails (e.g. no internet in the exam hall)
+    retries with the cached DB (--skip-db-update). Only if both fail do we use the labelled advisory stand-in."""
     if tools.available("trivy"):
-        try:
-            args = ["fs", "--scanners", "vuln", "--format", "json", "--quiet"]
-            if os.environ.get("CS_TRIVY_OFFLINE") == "1":
-                args += ["--skip-db-update", "--skip-java-db-update"]
-            r = tools.run("trivy", args + [tools.to_tool_path("trivy", repo)], timeout=900)
-            data = json.loads(r.stdout)           # raises if DB download failed (empty stdout)
-            if info is not None:
-                info["sca"] = dict(tool="Trivy", version=tools.version("trivy"), real=True)
-            return parse_trivy(data)
-        except Exception as ex:
-            if info is not None:
-                info["sca_error"] = f"Trivy unavailable or DB download failed ({type(ex).__name__}); used bundled advisories"
+        base = ["fs", "--scanners", "vuln", "--format", "json", "--quiet"]
+        skip = ["--skip-db-update", "--skip-java-db-update"]
+        attempts = [skip] if os.environ.get("CS_TRIVY_OFFLINE") == "1" else [[], skip]
+        err = None
+        for i, extra in enumerate(attempts):
+            try:
+                r = tools.run("trivy", base + extra + [tools.to_tool_path("trivy", repo)], timeout=150 if not extra else 300)
+                data = json.loads(r.stdout)           # raises if DB missing/download failed (empty stdout)
+                if info is not None:
+                    info["sca"] = dict(tool="Trivy", version=tools.version("trivy"), real=True)
+                    if i > 0 and len(attempts) > 1:
+                        info["sca_note"] = "Trivy DB refresh failed; used the cached vulnerability DB"
+                return parse_trivy(data)
+            except Exception as ex:
+                err = ex
+        if info is not None:
+            info["sca_error"] = f"Trivy unavailable or no cached DB ({type(err).__name__}); used bundled advisories"
     if info is not None:
         info.setdefault("sca", dict(tool="Bundled advisory list (rules/advisories.json) - stand-in for Trivy", version=None, real=False))
     return run_sca_standin(repo)

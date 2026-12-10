@@ -17,5 +17,6 @@ python demo\make_demo.py || (echo Demo build failed. & exit /b 1)
 :serve
 echo.
 echo Starting CloudSentry on http://127.0.0.1:%PORT%   (login: demo@cloudsentry.dev / demo123)
-start "" http://127.0.0.1:%PORT%
+set CS_TRIVY_OFFLINE=1
+start "" cmd /c "timeout /t 5 /nobreak >nul & start http://127.0.0.1:%PORT%"
 python -m webapp
