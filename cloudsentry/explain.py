@@ -26,6 +26,49 @@ def upgrade_command(f):
     if path.endswith("pom.xml"): return f"mvn versions:use-dep-version -Dincludes={pkg} -DdepVersion={fx}"
     return f"pip install --upgrade '{pkg}>={fx}'"
 
+SYSTEM = "You are a secure-code reviewer. Answer only from the finding. Never invent CVEs. JSON only."
+
+
+def llm_provider():
+    """CS_LLM=claude|gemini|offline forces a choice; otherwise Claude if ANTHROPIC_API_KEY, else Gemini if GEMINI_API_KEY, else offline."""
+    forced = os.environ.get("CS_LLM", "").lower()
+    if forced == "offline": return None
+    if forced == "claude" or (not forced and os.environ.get("ANTHROPIC_API_KEY")): return "claude" if os.environ.get("ANTHROPIC_API_KEY") else None
+    if forced == "gemini" or (not forced and os.environ.get("GEMINI_API_KEY")): return "gemini" if os.environ.get("GEMINI_API_KEY") else None
+    return None
+
+
+def build_prompt(f):
+    """Only the finding's (redacted) snippet and metadata leave the machine."""
+    return (f"Finding: rule={f['rule_id']} cwe={f.get('cwe')} severity={f['severity']} file={f['file']}\nCode:\n{redact(f.get('snippet') or '')}\n"
+            'Return JSON only: {"what_is_wrong":"<=60 words","why_it_matters":"<=50 words","how_to_fix":"<=80 words","fixed_code":"or null"}')
+
+
+def _parse_llm_json(text):
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.strip("`").removeprefix("json").strip()
+    return json.loads(text)
+
+
+def _call_llm(provider, f):
+    prompt = build_prompt(f)
+    if provider == "claude":
+        import anthropic
+        msg = anthropic.Anthropic().messages.create(model=os.environ.get("CS_MODEL", "claude-sonnet-4-5"), max_tokens=500, system=SYSTEM,
+                                                    messages=[{"role": "user", "content": prompt}])
+        return msg.content[0].text
+    import urllib.request
+    model = os.environ.get("CS_GEMINI_MODEL", "gemini-2.5-flash")
+    body = json.dumps({"systemInstruction": {"parts": [{"text": SYSTEM}]},
+                       "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                       "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 500, "temperature": 0.2}}).encode()
+    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)["candidates"][0]["content"]["parts"][0]["text"]
+
+
 def explain(f, store):
     cached = store.get_expl(f["fingerprint"])
     if cached:
@@ -43,20 +86,15 @@ def explain(f, store):
         t = TEMPLATES.get(f["rule_id"])
         e = dict(what_is_wrong=t[0], why_it_matters=t[1], how_to_fix=t[2], fixed_code=t[3], source="template") if t else \
             dict(what_is_wrong=f["message"], why_it_matters="See rule documentation.", how_to_fix="Review and fix the flagged code.", fixed_code=None, source="template")
-    if os.environ.get("ANTHROPIC_API_KEY"):
+    prov = llm_provider()
+    if prov:
         try:
-            import anthropic
-            c = anthropic.Anthropic()
-            prompt = (f"Finding: rule={f['rule_id']} cwe={f.get('cwe')} severity={f['severity']} file={f['file']}\nCode:\n{redact(f['snippet'])}\n"
-                      'Return JSON only: {"what_is_wrong":"<=60 words","why_it_matters":"<=50 words","how_to_fix":"<=80 words","fixed_code":"or null"}')
-            msg = c.messages.create(model=os.environ.get("CS_MODEL", "claude-sonnet-4-5"), max_tokens=500,
-                                    system="You are a secure-code reviewer. Answer only from the finding. Never invent CVEs. JSON only.",
-                                    messages=[{"role": "user", "content": prompt}])
+            out = _parse_llm_json(_call_llm(prov, f))
             STATS["llm_calls"] += 1
-            e = {**json.loads(msg.content[0].text), "source": "claude"}
+            e = {**e, **{k: out[k] for k in ("what_is_wrong", "why_it_matters", "how_to_fix", "fixed_code") if k in out}, "source": prov}
         except Exception:
-            pass
+            pass   # any provider problem (quota, network, bad JSON) -> keep the offline template
     if e["source"] == "template": STATS["template"] += 1
-    e["label"] = "AI-generated suggestion - review before applying" if e["source"] == "claude" else "Built-in guidance (offline template) - review before applying"
+    e["label"] = "AI-generated suggestion - review before applying" if e["source"] in ("claude", "gemini") else "Built-in guidance (offline template) - review before applying"
     store.put_expl(f["fingerprint"], e)
     return e

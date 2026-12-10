@@ -33,4 +33,5 @@ Automated: `python -m pytest -q tests` → **29 passed** (6 original prototype t
 - Fallbacks: built-in SAST / advisory list / regex secrets used when tools are disabled (`test_scan_never_crashes_without_tools`); Trivy retries with its cached DB if the refresh fails (`test_trivy_retries_with_cached_db_when_refresh_fails`).
 - Launcher: `run_demo.bat` (clean DB → doctor → 3 scans → server) ran end to end and the app answered `/healthz`.
 - Scan durations of ~9–15 s for the tiny demo repo on this laptop (WSL start-up dominates). **No performance claim is made** (NFR-1 is a Stage II measurement).
-- Not tested: Claude API explanations, live GitHub posting, concurrency, large repositories, any browser other than the in-app one.
+- Gemini explanation path: tested only with a mocked HTTP call (redacted prompt, cache, fallback to template on failure: `test_gemini_*`); **not run against the real Gemini API**.
+- Not tested: real Claude/Gemini API calls, live GitHub posting, concurrency, large repositories, any browser other than the in-app one.
