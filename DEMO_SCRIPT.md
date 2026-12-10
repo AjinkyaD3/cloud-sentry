@@ -1,6 +1,6 @@
 # DEMO_SCRIPT — 7-minute viva walkthrough
 
-**Start:** `.un_demo.bat` in PowerShell (the `.\` matters) or double-click it; Linux/macOS `./run_demo.sh`. Takes ~40 s to build the demo story, then the browser opens. Login `demo@cloudsentry.dev` / `demo123`. Browser opens at http://127.0.0.1:5000.
+**Start:** `.\run_demo.bat` in PowerShell (the `.\` matters) or double-click it; Linux/macOS `./run_demo.sh`. Takes ~40 s to build the demo story, then the browser opens. Login `demo@cloudsentry.dev` / `demo123`. Browser opens at http://127.0.0.1:5000.
 Before the exam: run it once with internet (Trivy downloads its vulnerability DB on first run; after that it is cached and works offline).
 If anything is missing the app still runs: engines fall back to labelled stand-ins (see the engine badges on the Overview).
 
