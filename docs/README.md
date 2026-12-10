@@ -8,8 +8,10 @@
 | `02_Abstract_Page.md` | Project Abstract (.docx) + booklet abstract page | After guide confirmed |
 | `03_PPT_Content.md` | Review PPT in the department template | Review I wk 6 / Review II wk 10 |
 | `CloudSentry_Stage1_Log_Book.docx/.pdf` | **Project Log Book (cover, 19 weekly sheets, review remarks diary)**, first draft by Vedant; fill group no., guide, roll numbers; get guide signatures weekly | Weekly; guide verifies wk 11 |
-| `CloudSentry_Stage1_Approval_Letter.pdf` | Filled project approval letter (Vedant); HoD Dr. S. R. Ganorkar | Submit to coordinator |
-| `CloudSentry_Stage1_Abstract.pdf` | Project abstract page (Vedant); remove em dash in title, spell Avadhut and add his PRN 72444315M | After guide confirmed |
+| `CloudSentry_Stage1_Approval_Letter.docx/.pdf` | Filled project approval letter on the college template (HoD Dr. S. R. Ganorkar); fill group no., get guide signature | Submit to coordinator |
+| `CloudSentry_Stage1_Abstract.docx/.pdf` | Project abstract on the college template (clean, one page); fill group no. and guide | After guide confirmed |
+| `CloudSentry_Stage1_Project_Booklet.docx/.pdf` | **College project booklet filled in** (title, undertaking, group details, abstract, review headers); reviewers fill the check lists and evaluation sheets | Bring to every review |
+| `CloudSentry_Stage1_Project_Diary.docx/.pdf` | Project diary, one page per guide meeting, discussion topics pre-filled from the log book; guide adds remark and signature | Every guide meeting |
 | `CloudSentry_Stage1_Survey_Paper.pdf` | Survey research paper, IEEE style, 12 references (Vedant); fix reference [12] (Dependabot paper is MSR 2021, pp. 254-265) | Semester I |
 | `04_Log_Book.md` | Project Log Book (.docx) + cover | Weekly; guide verifies wk 11 |
 | `05_Research_Paper.md` | Paper 1 (journal template) | Semester I |
