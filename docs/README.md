@@ -12,6 +12,7 @@
 | `CloudSentry_Stage1_Abstract.docx/.pdf` | Project abstract on the college template (clean, one page); fill group no. and guide | After guide confirmed |
 | `CloudSentry_Stage1_Project_Booklet.docx/.pdf` | **College project booklet filled in** (title, undertaking, group details, abstract, review headers); reviewers fill the check lists and evaluation sheets | Bring to every review |
 | `CloudSentry_Stage1_Project_Diary.docx/.pdf` | Project diary, one page per guide meeting, discussion topics pre-filled from the log book; guide adds remark and signature | Every guide meeting |
+| `CloudSentry_Stage1_Report_Cover_Certificate_Ack.docx/.pdf` | Cover, certificate and acknowledgement on the college sample layout, group 3; guide name highlighted in yellow until confirmed | Fill guide, then merge into report |
 | `CloudSentry_Stage1_Survey_Paper.pdf` | Survey research paper, IEEE style, 12 references (Vedant); fix reference [12] (Dependabot paper is MSR 2021, pp. 254-265) | Semester I |
 | `04_Log_Book.md` | Project Log Book (.docx) + cover | Weekly; guide verifies wk 11 |
 | `05_Research_Paper.md` | Paper 1 (journal template) | Semester I |
