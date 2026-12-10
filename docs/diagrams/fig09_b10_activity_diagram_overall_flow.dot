@@ -1,9 +1,9 @@
 digraph G { rankdir=TB; graph [fontname="Times-Roman", fontsize=11, nodesep=0.3, ranksep=0.22, pad=0.1]; node [fontname="Times-Roman", fontsize=11, shape=box, style="rounded,filled", fillcolor="#f2f2f2", margin="0.12,0.06"]; edge [fontname="Times-Roman", fontsize=10];
-S[label="Push / PR event", shape=oval]; B[label="Verify webhook signature"]; C[label="Create scan and enqueue"];
+S[label="", shape=circle, style=filled, fillcolor=black, width=0.22, height=0.22, fixedsize=true]; ev[label="Push / PR event"]; B[label="Verify webhook signature"]; C[label="Create scan and enqueue"];
 D[label="Run Semgrep and Trivy in parallel"]; E[label="Normalize, fingerprint, deduplicate"];
 F[label="New findings?", shape=diamond, style=filled]; G1[label="Status check: pass"];
 H[label="Generate / reuse AI explanations"]; I[label="Severity >= blocking level?", shape=diamond, style=filled];
 J[label="Status check: fail\n+ PR comment"]; K[label="Status check: pass\n+ PR comment"];
-L[label="Default branch?", shape=diamond, style=filled]; M[label="Open / update incidents,\nsend alerts"]; N[label="Store results"]; O[label="Dashboard updated", shape=oval];
-S->B->C->D->E->F; F->G1[label="No"]; F->H[label="Yes"]; H->I; I->J[label="Yes"]; I->K[label="No"];
-J->L; K->L; G1->L; L->M[label="Yes"]; L->N[label="No"]; M->O; N->O; }
+L[label="Default branch?", shape=diamond, style=filled]; M[label="Open / update incidents,\nsend alerts"]; N[label="Store results"]; O[label="Dashboard updated"]; Z[label="", shape=doublecircle, style=filled, fillcolor=black, width=0.16, height=0.16, fixedsize=true, penwidth=1.5];
+S->ev->B->C->D->E->F; F->G1[label="No"]; F->H[label="Yes"]; H->I; I->J[label="Yes"]; I->K[label="No"];
+J->L; K->L; G1->L; L->M[label="Yes"]; L->N[label="No"]; M->O; N->O; O->Z; }

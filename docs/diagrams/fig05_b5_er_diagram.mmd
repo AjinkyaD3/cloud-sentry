@@ -6,9 +6,10 @@ erDiagram
   SCAN ||--o{ FINDING_OCCURRENCE : produces
   FINDING ||--o{ FINDING_OCCURRENCE : "seen in"
   REPOSITORY ||--o{ FINDING : tracks
+  FINDING ||--o{ FINDING_BRANCH_STATE : "state per branch"
   FINDING ||--o| EXPLANATION : has
   FINDING ||--o| INCIDENT : "may open"
   INCIDENT ||--o{ INCIDENT_EVENT : logs
-  USER ||--o{ INCIDENT : "assigned"
-  REPOSITORY ||--o{ SETTING : configures
+  INCIDENT ||--o{ ALERT : sends
+  USER ||--o{ INCIDENT : "is assigned"
   EXPLANATION ||--o{ FEEDBACK : receives

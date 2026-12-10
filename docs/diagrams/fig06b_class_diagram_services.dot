@@ -12,4 +12,8 @@ Explanation [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding
 SemgrepAdapter->ScannerAdapter [arrowhead=empty, style=dashed]; TrivyAdapter->ScannerAdapter [arrowhead=empty, style=dashed];
 Normalizer->ScannerAdapter [style=dashed, arrowhead=vee, label="uses"]; Normalizer->FingerprintService [style=dashed, arrowhead=vee, label="uses"];
 ExplanationService->Explanation [style=dashed, arrowhead=vee, label="creates"]; PrBot->Scan [style=dashed, arrowhead=vee, label="reads"];
+ScanOrchestrator [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>ScanOrchestrator</b></td></tr><hr/><tr><td align="left">enqueue(Event)<br align="left"/>runScan(Scan)<br align="left"/></td></tr></table>>];
+IncidentEngine [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f2f2f2"><tr><td><b>IncidentEngine</b></td></tr><hr/><tr><td align="left">evaluate(Scan)<br align="left"/>open / resolve / reopen<br align="left"/></td></tr></table>>];
+ScanOrchestrator->ScannerAdapter [style=dashed, arrowhead=vee, label="uses"]; ScanOrchestrator->Normalizer [style=dashed, arrowhead=vee, label="uses"]; ScanOrchestrator->Scan [style=dashed, arrowhead=vee, label="creates"];
+IncidentEngine->Scan [style=dashed, arrowhead=vee, label="reads"];
 }

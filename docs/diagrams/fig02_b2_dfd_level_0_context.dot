@@ -1,0 +1,9 @@
+digraph G { rankdir=LR; graph [fontname="Times-Roman", pad=0.2, nodesep=0.5, ranksep=0.6]; node [fontname="Times-Roman", fontsize=14]; edge [fontname="Times-Roman", fontsize=12, arrowsize=0.8];
+Dev [label="Developer", shape=box, style=filled, fillcolor="#dbeafe", penwidth=1.6];
+GH [label="GitHub", shape=box, style=filled, fillcolor="#dbeafe", penwidth=1.6];
+LLM [label="AI Service", shape=box, style=filled, fillcolor="#dbeafe", penwidth=1.6];
+Notif [label="Email / Slack", shape=box, style=filled, fillcolor="#dbeafe", penwidth=1.6];
+S [label="0\nCloudSentry\nSystem", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=2, width=2.2, fixedsize=true, fontsize=15];
+Dev -> S [label="repo settings, actions"]; S -> Dev [label="findings, incidents, reports"];
+GH -> S [label="push/PR events, code"]; S -> GH [label="PR comments, status checks"];
+S -> LLM [label="finding context"]; LLM -> S [label="explanation, fix"]; S -> Notif [label="alerts"]; }

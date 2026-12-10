@@ -1,0 +1,10 @@
+digraph G { rankdir=TB; graph [fontname="Times-Roman", pad=0.2, nodesep=0.5, ranksep=0.6]; node [fontname="Times-Roman", fontsize=14]; edge [fontname="Times-Roman", fontsize=12, arrowsize=0.8];
+R [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD SIDES="TB" BORDER="2" BGCOLOR="#fef3c7"><B>D5  Raw tool output</B></TD></TR></TABLE>>];
+A [label="3.1\nParse tool\nJSON", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+B [label="3.2\nMap to unified\nschema", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+C [label="3.3\nCompute\nfingerprint", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+D [label="3.4\nDeduplicate\nand merge", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+E [label="3.5\nDiff against\nbaseline", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+F [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD SIDES="TB" BORDER="2" BGCOLOR="#fef3c7"><B>D2  Findings</B></TD></TR></TABLE>>];
+G [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD SIDES="TB" BORDER="2" BGCOLOR="#fef3c7"><B>D1  Scans (previous scan)</B></TD></TR></TABLE>>];
+R -> A [label="tool reports"]; A -> B [label="parsed records"]; B -> C [label="unified findings"]; C -> D [label="findings + fingerprints"]; D -> E [label="unique findings"]; G -> E [label="baseline findings"]; E -> F [label="new / existing / fixed"]; }

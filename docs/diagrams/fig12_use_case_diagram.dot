@@ -12,10 +12,11 @@ digraph G {
   adm [label="Admin", shape=box, style="rounded,filled", fillcolor="#dbeafe", color="#1d4ed8"];
   gh [label="GitHub\n(system)", shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#b45309"];
   ai [label="AI Service\n(system)", shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#b45309"];
+  sch [label="Scheduler\n(system)", shape=box, style="rounded,filled", fillcolor="#fef3c7", color="#b45309"];
   {rank=same; dev; adm}
   dev -> {uc1 uc5 uc6 uc7 uc8 uc9 uc10 uc11};
   adm -> {uc1 uc2 uc3 uc9 uc10 uc12};
   gh -> uc4;
+  sch -> uc4;
   uc7 -> ai [style=dashed];
-  uc4 -> uc7 [style=dashed, arrowhead=vee, label="«include»", fontsize=10];
 }

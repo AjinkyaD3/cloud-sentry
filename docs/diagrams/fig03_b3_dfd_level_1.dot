@@ -1,0 +1,20 @@
+digraph G { rankdir=TB; graph [fontname="Times-Roman", pad=0.2, nodesep=0.5, ranksep=0.6]; node [fontname="Times-Roman", fontsize=14]; edge [fontname="Times-Roman", fontsize=12, arrowsize=0.8];
+GH [label="GitHub", shape=box, style=filled, fillcolor="#dbeafe", penwidth=1.6];
+LLM [label="AI Service", shape=box, style=filled, fillcolor="#dbeafe", penwidth=1.6];
+Notif [label="Email / Slack", shape=box, style=filled, fillcolor="#dbeafe", penwidth=1.6];
+Dev [label="Developer", shape=box, style=filled, fillcolor="#dbeafe", penwidth=1.6];
+P1 [label="1.0\nReceive and\nValidate Event", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+P2 [label="2.0\nQueue and\nRun Scan", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+P3 [label="3.0\nNormalize and\nDeduplicate", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+P4 [label="4.0\nGenerate\nExplanations", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+P5 [label="5.0\nEvaluate\nPR Gate", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+P6 [label="6.0\nManage\nIncidents", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+P7 [label="7.0\nDashboard\nand Reports", shape=circle, style=filled, fillcolor="#f8fafc", penwidth=1.6, width=1.7, fixedsize=true, fontsize=13];
+D1 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD SIDES="TB" BORDER="2" BGCOLOR="#fef3c7"><B>D1  Scans</B></TD></TR></TABLE>>];
+D2 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD SIDES="TB" BORDER="2" BGCOLOR="#fef3c7"><B>D2  Findings</B></TD></TR></TABLE>>];
+D3 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD SIDES="TB" BORDER="2" BGCOLOR="#fef3c7"><B>D3  Explanations</B></TD></TR></TABLE>>];
+D4 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD SIDES="TB" BORDER="2" BGCOLOR="#fef3c7"><B>D4  Incidents</B></TD></TR></TABLE>>];
+GH -> P1 [label="events"]; P1 -> D1 [label="scan request"]; D1 -> P2 [label="scan job"]; P2 -> P3 [label="raw results"]; P2 -> D1 [label="scan status", constraint=false];
+P3 -> D2 [label="findings"]; D2 -> P4 [label="finding context"]; P4 -> LLM [label="redacted context"]; LLM -> P4 [label="text"]; P4 -> D3 [label="explanations"];
+D2 -> P5 [label="new findings"]; P5 -> GH [label="comment, status"]; D2 -> P6 [label="findings"]; P6 -> D4 [label="incident updates"]; D4 -> P6 [label="open incidents"]; P6 -> Notif [label="alerts"];
+D1 -> P7 [label="scan history"]; D2 -> P7 [label="findings"]; D3 -> P7 [label="explanations"]; D4 -> P7 [label="incidents"]; P7 -> Dev [label="views, reports"]; }
