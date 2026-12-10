@@ -16,3 +16,6 @@
 | D12 | UI is Flask + Tailwind (vendored locally in `webapp/static/vendor/tailwind.js`, no CDN) so the demo works without internet. Trend chart is server-rendered SVG. | Exam-hall Wi-Fi risk. |
 | D13 | Codex CLI 0.174 has no `--full-auto`; used `codex exec -s workspace-write -C .`. | CLI differences. |
 | D14 | Docker is **not installed** on this machine, so docker-compose/M2 container pieces cannot be run or verified here. See M2 status in README. | Environment limit; no claims about unrun things. |
+| D15 | `pip install -r requirements.txt` also installs a **native Windows Semgrep**, so on Windows the scan may use native Semgrep (Trivy/Gitleaks via WSL). `engines.rel_path` normalises WSL/native/relative paths so fingerprints stay identical either way (bug found and fixed during verification). | Found when `run_demo.bat` produced absolute paths. |
+| D16 | Overview score/trend/counts use completed scans of the **default branch**; PR scans (webhook) appear under Scans / PR Comment only. | A PR scan must not move the repo's health score. |
+| D17 | Codex wrote `webapp/` + `tests/test_web.py` from `docs/design/M1_WEB_SPEC.md`; I reviewed and verified every screen in a browser. A stray folder `UsersAJINKYA…` left by Codex's sandbox could not be deleted (access denied) and is git-ignored. | Delegation per brief. |

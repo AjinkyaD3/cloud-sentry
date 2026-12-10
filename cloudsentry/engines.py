@@ -22,6 +22,18 @@ def _walk(repo: Path):
         yield f
 
 
+def rel_path(path: str, repo: Path, tool_root: str) -> str:
+    """Make a tool-reported path relative to the scanned repo, whatever form the tool printed
+    (WSL /mnt/c form, native Windows form, or already relative)."""
+    p = path.replace("\\", "/")
+    roots = {tool_root.replace("\\", "/"), str(repo.resolve()).replace("\\", "/"), str(repo).replace("\\", "/")}
+    for root in sorted(roots, key=len, reverse=True):
+        root = root.rstrip("/")
+        if root and p.lower().startswith(root.lower() + "/"):
+            return p[len(root) + 1:]
+    return p[2:] if p.startswith("./") else p
+
+
 # --------------------------------------------------------------------------- SAST
 def parse_semgrep(data: dict, repo: Path, tool_root: str):
     raw = []
@@ -29,9 +41,7 @@ def parse_semgrep(data: dict, repo: Path, tool_root: str):
         meta = r["extra"].get("metadata", {})
         cwe = meta.get("cwe"); cwe = cwe[0] if isinstance(cwe, list) and cwe else cwe
         cid = r["check_id"]
-        path = r["path"].replace("\\", "/")
-        if path.startswith(tool_root):
-            path = path[len(tool_root):].lstrip("/")
+        path = rel_path(r["path"], repo, tool_root)
         raw.append(dict(tool="semgrep", category="SAST", rule_id=cid[cid.index("cs."):] if "cs." in cid else cid,
                         file=path, line_start=r["start"]["line"], line_end=r["end"]["line"],
                         message=r["extra"]["message"], raw_severity=r["extra"]["severity"],
@@ -104,7 +114,7 @@ def parse_trivy(data: dict):
             seen.add(key)
             sev = TRIVY_SEV.get(v.get("Severity", "MEDIUM").upper(), "MEDIUM")
             cwes = v.get("CweIDs") or []
-            fixed = (v.get("FixedVersion") or "").split(",")[0].strip() or None
+            fixed = re.sub(r"^[<>=~^\s]+", "", (v.get("FixedVersion") or "").split(",")[0].strip()) or None   # ">=4.17.19" -> "4.17.19"
             raw.append(dict(tool="trivy", category="SCA", rule_id=v["VulnerabilityID"], file=target,
                             line_start=None, line_end=None, message=v.get("Title") or v.get("Description", "")[:140],
                             raw_severity=sev, cs_severity=sev, cwe=cwes[0] if cwes else None,
@@ -163,12 +173,10 @@ def run_sca_standin(repo: Path):
 
 
 # --------------------------------------------------------------------------- SECRETS
-def parse_gitleaks(items, tool_root: str):
+def parse_gitleaks(items, tool_root: str, repo: Path = Path(".")):
     raw = []
     for it in items or []:
-        path = it.get("File", "").replace("\\", "/")
-        if path.startswith(tool_root):
-            path = path[len(tool_root):].lstrip("/")
+        path = rel_path(it.get("File", ""), repo, tool_root)
         raw.append(dict(tool="gitleaks", category="SECRET", rule_id=f"secret.{it['RuleID']}", file=path,
                         line_start=it.get("StartLine"), line_end=it.get("EndLine") or it.get("StartLine"),
                         message=f"Possible hard-coded secret ({it.get('Description', it['RuleID'])}) committed to the repository.",
@@ -186,7 +194,7 @@ def run_gitleaks(repo: Path, info=None):
             items = json.loads(txt[txt.index("["):]) if "[" in txt else []
             if info is not None:
                 info["secrets"] = dict(tool="Gitleaks", version=tools.version("gitleaks"), real=True)
-            return parse_gitleaks(items, root)
+            return parse_gitleaks(items, root, repo)
         except Exception as ex:
             if info is not None:
                 info["secrets_error"] = f"Gitleaks failed ({type(ex).__name__}); used regex scanner"

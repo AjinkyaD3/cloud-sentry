@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CloudSentry{% endblock %}</title>
+<script src="/static/vendor/tailwind.js"></script>
+<style type="text/tailwindcss">
+  @layer components {
+    .card { @apply rounded-xl bg-white border border-slate-200 shadow-sm p-5; }
+    .btn { @apply inline-flex items-center justify-center rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50; }
+    .secondary { @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold hover:bg-slate-100; }
+    .field { @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm; }
+    .badge { @apply inline-block rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap; }
+    .label { @apply text-sm font-medium text-slate-600; }
+    .data-table { @apply w-full text-left text-sm; }
+    .data-table th { @apply bg-slate-100 font-semibold text-slate-600; }
+    .data-table td, .data-table th { @apply border-b border-slate-200 px-3 py-3 align-top; }
+    .link { @apply font-medium text-indigo-700 hover:underline; }
+    .markdown h2 { @apply mt-4 text-lg font-semibold; }
+    .markdown p, .markdown table, .markdown details, .markdown ul, .markdown pre { @apply my-3; }
+    .markdown ul { @apply list-disc pl-6; }
+    .markdown th, .markdown td { @apply border border-slate-200 p-2; }
+    pre { @apply overflow-x-auto rounded-lg bg-slate-100 p-3 text-sm; }
+    summary { @apply cursor-pointer font-medium; }
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+<div class="min-h-screen md:grid md:grid-cols-[14rem_minmax(0,1fr)]">
+  {% if session.email %}
+  <aside class="flex flex-col gap-6 bg-slate-900 p-5 text-slate-200">
+    <a href="{{ url_for('overview', repo=repo.name if repo else none) }}" class="flex items-center gap-2 text-xl font-bold text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-7 w-7 text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 21 6v5c0 5-4 9-9 11-5-2-9-6-9-11V6z"/><path d="m8 12 3 3 5-6"/></svg>
+      CloudSentry
+    </a>
+    <p class="-mt-4 text-xs text-slate-400">Detect · Explain · Resolve</p>
+    <nav class="flex flex-wrap gap-1 md:flex-col" aria-label="Main navigation">
+      {% for endpoint, label in [('overview','Overview'),('findings_page','Findings'),('incidents_page','Incidents'),('scans_page','Scans'),('pr_comment','PR Comment'),('demo_page','Demo Lab')] %}
+      <a href="{{ url_for(endpoint, repo=repo.name if repo else none) }}" class="rounded-lg px-3 py-2 text-sm hover:bg-slate-800 {{ 'bg-slate-800 font-semibold text-white' if request.endpoint == endpoint else '' }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="mt-auto border-t border-slate-700 pt-4 text-sm">
+      <p class="mb-2 break-words">{{ session.email }}</p>
+      <form method="post" action="{{ url_for('logout') }}"><button class="rounded-lg border border-slate-600 px-3 py-1 hover:bg-slate-800">Logout</button></form>
+    </div>
+  </aside>
+  {% endif %}
+  <div class="flex min-w-0 flex-col {% if not session.email %}md:col-span-2{% endif %}">
+    {% if session.email %}
+    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-3">
+      <div><span class="font-semibold">{{ repo.name if repo else 'No repository selected' }}</span>
+      {% if repo %}<span class="ml-2 rounded bg-slate-100 px-2 py-1 font-mono text-xs">{{ scan.branch if scan else repo.default_branch }}</span>{% endif %}</div>
+      <a class="btn" href="{{ url_for('overview', repo=repo.name if repo else none) }}#scan-now">Scan now</a>
+    </header>
+    {% endif %}
+    <main class="mx-auto w-full max-w-7xl flex-1 px-6 py-5">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p role="alert" class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-amber-900">{{ message }}</p>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="border-t border-slate-200 px-6 py-4 text-xs text-slate-600">CloudSentry Stage I demo — SAST/SCA/secret results come from the tools labelled in the engine badges.</footer>
+  </div>
+</div>
+<div id="scan-overlay" role="status" aria-live="polite" hidden class="fixed inset-0 z-50 bg-slate-900/80 text-white">
+  <div class="grid h-full place-items-center text-2xl font-semibold">Scanning…</div>
+</div>
+<script>
+  const overlay = document.getElementById("scan-overlay");
+  document.addEventListener("submit", (event) => {
+    if (event.target.matches("[data-scanning]")) overlay.hidden = false;
+  });
+  window.addEventListener("pageshow", () => { overlay.hidden = true; });
+</script>
+</body>
+</html>

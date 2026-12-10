@@ -86,3 +86,10 @@ def test_fixed_then_reopened_incident_history(tmp_path):                   # TC-
     s.update_incidents("repo", [fi], [], "c3", t + 9000)
     assert s.incidents("repo")[0]["status"] == "OPEN" and "REOPENED" in s.incidents("repo")[0]["history"]
     assert s.acknowledge(1, t + 9500) and s.incidents("repo")[0]["status"] == "ACKNOWLEDGED"
+
+
+def test_rel_path_handles_wsl_native_and_relative_forms():
+    repo = Path(r"C:\Users\x\proj")
+    assert engines.rel_path(r"C:\Users\x\proj\src\app.py", repo, r"C:\Users\x\proj") == "src/app.py"
+    assert engines.rel_path("/mnt/c/Users/x/proj/src/app.py", repo, "/mnt/c/Users/x/proj") == "src/app.py"
+    assert engines.rel_path("src/app.py", repo, "/mnt/c/Users/x/proj") == "src/app.py"

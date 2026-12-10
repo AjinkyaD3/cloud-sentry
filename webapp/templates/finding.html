@@ -1,0 +1,43 @@
+﻿{% extends 'base.html' %}
+{% from '_components.html' import badge %}
+{% block title %}Finding #{{ row.row_id }} · CloudSentry{% endblock %}
+{% block content %}
+<div class="space-y-4">
+<h1 class="break-words text-2xl font-bold">{{ row.rule_id }}</h1>
+<section class="card space-y-3">
+  <div class="flex flex-wrap items-center gap-2">{{ badge(row.severity) }} {{ badge(row.state) }} <span class="label">{{ row.category }} · {{ row.tool }}</span></div>
+  <p>{{ row.message }}</p>
+  <p class="flex flex-wrap items-center gap-3 text-sm">
+    {% if row.cwe and row.cwe.startswith('CWE-') and row.cwe[4:].isdigit() %}<a class="link" href="https://cwe.mitre.org/data/definitions/{{ row.cwe[4:] }}.html">{{ row.cwe }}</a>{% elif row.cwe %}<span>{{ row.cwe }}</span>{% endif %}
+    {% if row.rule_id.startswith('CVE-') %}<a class="link" href="https://nvd.nist.gov/vuln/detail/{{ row.rule_id | urlencode }}">{{ row.rule_id }}</a>{% endif %}
+    {% if incident %}<a class="link" href="{{ url_for('incident_detail', incident_id=incident.id) }}">Incident #{{ incident.id }}</a>{% endif %}
+  </p>
+  <p><code>{{ row.file }}{% if row.line_start %}:{{ row.line_start }}{% endif %}</code></p>
+  {% if row.snippet %}<pre><code>{% if row.line_start %}{{ row.line_start }} | {% endif %}{{ row.snippet }}</code></pre>{% endif %}
+  {% if row.category == 'SCA' %}
+  <dl class="grid grid-cols-3 gap-3 text-sm">
+    <div><dt class="label">Package</dt><dd>{{ row.package }}</dd></div>
+    <div><dt class="label">Installed version</dt><dd>{{ row.version }}</dd></div>
+    <div><dt class="label">Fixed version</dt><dd>{{ row.fixed_version or '—' }}</dd></div>
+  </dl>
+  {% endif %}
+</section>
+<section class="card space-y-3">
+  <div class="flex flex-wrap items-center gap-3"><h2 class="font-semibold">AI explanation</h2>{{ badge('Claude' if explanation.source == 'claude' else 'Offline template') }}</div>
+  {% for key, heading in [('what_is_wrong','What is wrong'),('why_it_matters','Why it matters'),('how_to_fix','How to fix')] %}
+  <div><h3 class="label">{{ heading }}</h3><p>{{ explanation[key] }}</p></div>
+  {% endfor %}
+  {% for key, heading in [('fixed_code','Fixed code'),('upgrade_command','Upgrade command')] if explanation.get(key) %}
+  <div><h3 class="label">{{ heading }}</h3><pre><code>{{ explanation[key] }}</code></pre></div>
+  {% endfor %}
+  <p class="text-sm text-slate-600">{{ explanation.label }}</p>
+</section>
+<section class="card overflow-x-auto">
+  <h2 class="mb-3 font-semibold">Finding history</h2>
+  <table class="data-table">
+    <thead><tr><th>Scan</th><th>Commit</th><th>Time</th><th>State</th></tr></thead>
+    <tbody>{% for item in history %}<tr><td><a class="link" href="{{ url_for('scan_detail', scan_id=item.sid) }}">#{{ item.sid }}</a></td><td><code>{{ item.sha[:7] }}</code></td><td>{{ item.ts | timestamp }}</td><td>{{ badge(item.state) }}</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+</div>
+{% endblock %}
