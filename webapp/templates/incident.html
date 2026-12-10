@@ -1,0 +1,29 @@
+﻿{% extends 'base.html' %}
+{% from '_components.html' import badge, incident_actions %}
+{% block title %}Incident #{{ row.id }} · CloudSentry{% endblock %}
+{% block content %}
+<div class="space-y-4">
+<h1 class="break-words text-2xl font-bold">Incident #{{ row.id }} · {{ row.title }}</h1>
+<section class="card space-y-3">
+  <div>{{ badge(row.severity) }} {{ badge(row.status) }}</div>
+  <p class="text-sm">Opened {{ row.opened_ts | timestamp }} · <code>{{ row.opened_commit[:7] }}</code></p>
+  <dl class="grid gap-3 sm:grid-cols-2">
+    {% for key, value in detail.items() if value is not none %}
+    <div><dt class="label">{{ key | replace('_', ' ') | capitalize }}</dt><dd class="break-words">{{ value }}</dd></div>
+    {% endfor %}
+  </dl>
+  {{ incident_actions(row) }}
+</section>
+<section class="card">
+  <h2 class="mb-4 font-semibold">Timeline</h2>
+  <ol class="ml-2 space-y-4 border-l-2 border-slate-200 pl-4">
+    {% for ts, event, sha in history %}
+    <li class="relative before:absolute before:-left-[22px] before:top-2 before:h-2.5 before:w-2.5 before:rounded-full before:bg-indigo-600">
+      <h3 class="text-sm font-semibold">{{ event }}</h3>
+      <p class="text-sm text-slate-600">{{ ts | timestamp }}{% if sha %} · <code>{{ sha[:7] }}</code>{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+</div>
+{% endblock %}

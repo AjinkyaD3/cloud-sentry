@@ -1,0 +1,39 @@
+﻿{% extends 'base.html' %}
+{% from '_components.html' import badge, incident_actions %}
+{% block title %}Incidents · CloudSentry{% endblock %}
+{% block content %}
+<div class="space-y-4">
+<h1 class="text-2xl font-bold">Incidents</h1>
+<dl class="card grid grid-cols-2 gap-4 lg:grid-cols-4">
+  <div><dt class="label">MTTR</dt><dd class="text-xl font-bold">{{ metrics.mttr_seconds | duration }}</dd></div>
+  <div><dt class="label">Mean time to acknowledge</dt><dd class="text-xl font-bold">{{ metrics.mtta_seconds | duration }}</dd></div>
+  <div><dt class="label">Open</dt><dd class="text-xl font-bold">{{ metrics.open_incidents }}</dd></div>
+  <div><dt class="label">Resolved</dt><dd class="text-xl font-bold">{{ groups.RESOLVED | length }}</dd></div>
+</dl>
+<div class="grid gap-4 lg:grid-cols-3">
+  {% for state, rows in groups.items() %}
+  <section class="space-y-3 rounded-xl border border-slate-200 bg-slate-100 p-3">
+    <h2>{{ badge(state) }} <span class="text-sm text-slate-600">{{ rows | length }}</span></h2>
+    {% for row in rows %}
+    <article class="card space-y-2">
+      <p class="flex items-center gap-2 text-sm"><a class="link" href="{{ url_for('incident_detail', incident_id=row.id) }}">#{{ row.id }}</a> {{ badge(row.severity) }}</p>
+      <h3 class="break-words font-semibold"><a class="link" href="{{ url_for('incident_detail', incident_id=row.id) }}">{{ row.title }}</a></h3>
+      <p class="text-sm text-slate-600">{{ 'Time to resolve' if row.resolved_ts else 'Age' }} · {{ ((row.resolved_ts or now) - row.opened_ts) | duration }}</p>
+      <p class="text-sm text-slate-600">Opened at <code>{{ row.opened_commit[:7] }}</code></p>
+      {{ incident_actions(row) }}
+    </article>
+    {% else %}<p class="text-sm text-slate-600">No incidents.</p>{% endfor %}
+  </section>
+  {% endfor %}
+</div>
+<section class="card overflow-x-auto">
+  <h2 class="font-semibold">Alert log</h2>
+  <p class="mb-3 mt-1 text-sm text-slate-600">Email alerts (logged; SMTP delivery arrives with the Mailpit setup in M2)</p>
+  <table class="data-table">
+    <thead><tr><th>Time</th><th>Incident</th><th>Channel</th><th>Subject</th><th>Status</th></tr></thead>
+    <tbody>{% for alert in alerts %}<tr><td>{{ alert.ts | timestamp }}</td><td><a class="link" href="{{ url_for('incident_detail', incident_id=alert.incident_id) }}">#{{ alert.incident_id }}</a></td><td>{{ alert.channel }}</td><td>{{ alert.subject }}</td><td>{{ alert.status }}</td></tr>
+    {% else %}<tr><td colspan="5">No alerts logged.</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+</div>
+{% endblock %}

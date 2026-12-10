@@ -36,6 +36,9 @@ def normalize(repo: Path, raw):
         if fp in seen:                 # de-duplicate identical findings within one scan
             continue
         seen.add(fp)
+        if f["category"] == "SECRET":   # fingerprint uses the raw line; the stored/displayed snippet never contains the secret
+            from .explain import redact
+            snip = redact(snip)
         out.append({**f, "severity": sev, "snippet": snip, "fingerprint": fp})
     out.sort(key=lambda x: (-SEV_ORDER[x["severity"]], x["file"], x["line_start"] or 0))
     return out

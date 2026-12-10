@@ -1,0 +1,24 @@
+﻿{% extends 'base.html' %}
+{% from '_components.html' import badge, scan_counts, scan_links %}
+{% block title %}Scans · CloudSentry{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-2xl font-bold">Scans</h1>
+<section class="card overflow-x-auto">
+  <table class="data-table">
+    <thead><tr><th>ID / commit</th><th>Branch / trigger</th><th>Time / duration</th><th>Score</th><th>Findings</th><th>Status</th><th>Results</th></tr></thead>
+    <tbody>
+    {% for scan in rows %}
+    <tr>
+      <td><a class="link" href="{{ url_for('scan_detail', scan_id=scan.id) }}">#{{ scan.id }}</a><div><code>{{ scan.commit_sha[:7] }}</code></div></td>
+      <td><code>{{ scan.branch }}</code><div>{{ scan.trigger_type or '—' }}</div></td>
+      <td>{{ scan.ts | timestamp }}<div>{{ scan.duration | scan_time }}</div></td>
+      <td>{{ scan.score if scan.status == 'COMPLETED' else '—' }}</td>
+      <td>{{ scan_counts(scan) }}</td>
+      <td>{{ badge(scan.status) }}{% if scan.error %}<p class="mt-1 break-words text-red-800">{{ scan.error }}</p>{% endif %}</td>
+      <td><div class="grid gap-1">{{ scan_links(scan) }}</div></td>
+    </tr>
+    {% else %}<tr><td colspan="7">No scans yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

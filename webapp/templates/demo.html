@@ -1,0 +1,47 @@
+﻿{% extends 'base.html' %}
+{% from '_components.html' import badge %}
+{% block title %}Demo Lab · CloudSentry{% endblock %}
+{% block content %}
+<div class="space-y-4">
+<h1 class="text-2xl font-bold">Demo Lab</h1>
+<section class="card">
+  <h2 class="font-semibold">The shop-api story</h2>
+  <ol class="my-3 divide-y divide-slate-200">
+    {% for n, title in titles.items() %}
+    <li class="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+      <span>{{ title }}</span>{{ badge('Done' if n <= done else 'Pending') }}
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="flex flex-wrap gap-2">
+    <form method="post" action="{{ url_for('demo_next') }}" data-scanning><button class="btn" {% if done >= titles|length %}disabled{% endif %}>Apply next commit &amp; scan</button></form>
+    <form method="post" action="{{ url_for('demo_reset') }}" data-scanning><button class="secondary">Reset demo (re-seed 3 commits)</button></form>
+  </div>
+</section>
+<section class="card space-y-3">
+  <h2 class="font-semibold">Webhook tester</h2>
+  <div class="flex flex-wrap gap-2">
+    {% for mode, label in [('valid','Valid signed pull request'),('invalid','Bad signature'),('replay','Replay last valid delivery')] %}
+    <form method="post" action="{{ url_for('demo_webhook', mode=mode, repo=repo.name if repo else none) }}" data-scanning>
+      <button class="secondary" {% if mode == 'replay' and not session.last_demo_delivery %}disabled{% endif %}>{{ label }}</button>
+    </form>
+    {% endfor %}
+  </div>
+  {% if result %}
+  <div><h3 class="label">HTTP {{ result.status }}</h3><pre class="mt-2"><code>{{ result.body | tojson(indent=2) }}</code></pre></div>
+  {% endif %}
+</section>
+<section class="card overflow-x-auto">
+  <h2 class="mb-3 font-semibold">Recent deliveries</h2>
+  <table class="data-table">
+    <thead><tr><th>Delivery ID</th><th>Time</th><th>Event</th><th>Repo</th><th>Scan</th></tr></thead>
+    <tbody>
+    {% for row in deliveries %}
+    <tr><td><code>{{ row.id }}</code></td><td>{{ row.ts | timestamp }}</td><td>{{ row.event }}</td><td>{{ row.repo or '—' }}</td>
+      <td>{% if row.scan_id %}<a class="link" href="{{ url_for('scan_detail', scan_id=row.scan_id) }}">#{{ row.scan_id }}</a>{% else %}—{% endif %}</td></tr>
+    {% else %}<tr><td colspan="5">No deliveries recorded.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+</div>
+{% endblock %}

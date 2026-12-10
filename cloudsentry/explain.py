@@ -16,13 +16,25 @@ def redact(s: str) -> str:
     s = re.sub(r"AKIA[0-9A-Z]{16}", "AKIA****REDACTED", s)
     return re.sub(r"(['\"])[^'\"\s]{6,}(['\"])", r"\1****\2", s) if re.search(r"(?i)(password|secret|token|key)", s) else s
 
+STATS = {"llm_calls": 0, "cache_hits": 0, "template": 0}   # cost-control evidence (TC-11)
+
+def upgrade_command(f):
+    """FR-19: exact upgrade command for dependency findings."""
+    pkg, fx, path = f.get("package"), f.get("fixed_version"), f.get("file", "")
+    if not (pkg and fx): return None
+    if path.endswith("package.json") or path.endswith("package-lock.json"): return f"npm install {pkg}@{fx}"
+    if path.endswith("pom.xml"): return f"mvn versions:use-dep-version -Dincludes={pkg} -DdepVersion={fx}"
+    return f"pip install --upgrade '{pkg}>={fx}'"
+
 def explain(f, store):
     cached = store.get_expl(f["fingerprint"])
-    if cached: return cached
+    if cached:
+        STATS["cache_hits"] += 1
+        return cached
     if f["category"] == "SCA":
         e = dict(what_is_wrong=f"{f['package']} {f['version']} has a known vulnerability ({f['rule_id']}).",
                  why_it_matters=f["message"] + ".", how_to_fix=f"Upgrade {f['package']} to {f['fixed_version']} or later.",
-                 fixed_code=None, source="template")
+                 fixed_code=None, upgrade_command=upgrade_command(f), source="template")
     elif f["category"] == "SECRET":
         e = dict(what_is_wrong="A credential appears to be committed in source code.", why_it_matters="Anyone with repo access (or leaked history) can use it.",
                  how_to_fix="Revoke/rotate the secret now, remove it from code, load it from an environment variable or secret manager.",
@@ -40,9 +52,11 @@ def explain(f, store):
             msg = c.messages.create(model=os.environ.get("CS_MODEL", "claude-sonnet-4-5"), max_tokens=500,
                                     system="You are a secure-code reviewer. Answer only from the finding. Never invent CVEs. JSON only.",
                                     messages=[{"role": "user", "content": prompt}])
+            STATS["llm_calls"] += 1
             e = {**json.loads(msg.content[0].text), "source": "claude"}
         except Exception:
             pass
+    if e["source"] == "template": STATS["template"] += 1
     e["label"] = "AI-generated suggestion - review before applying" if e["source"] == "claude" else "Built-in guidance (offline template) - review before applying"
     store.put_expl(f["fingerprint"], e)
     return e

@@ -1,0 +1,23 @@
+﻿{% extends 'base.html' %}
+{% from '_components.html' import badge, engines_panel, scan_counts, scan_links %}
+{% block title %}Scan #{{ scan.id }} · CloudSentry{% endblock %}
+{% block content %}
+<div class="space-y-4">
+<h1 class="text-2xl font-bold">Scan #{{ scan.id }}</h1>
+<section class="card space-y-4">
+  <div class="flex flex-wrap items-center gap-3">{{ badge(scan.status) }} <code>{{ scan.commit_sha }}</code></div>
+  <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div><dt class="label">Branch</dt><dd>{{ scan.branch }}{% if scan.base_branch %} → {{ scan.base_branch }}{% endif %}</dd></div>
+    <div><dt class="label">Trigger</dt><dd>{{ scan.trigger_type or '—' }}{% if scan.pr_number %} #{{ scan.pr_number }}{% endif %}</dd></div>
+    <div><dt class="label">Time</dt><dd>{{ scan.ts | timestamp }}</dd></div>
+    <div><dt class="label">Duration</dt><dd>{{ scan.duration | scan_time }}</dd></div>
+    <div><dt class="label">Score</dt><dd>{{ scan.score if scan.status == 'COMPLETED' else '—' }}</dd></div>
+    <div class="lg:col-span-2"><dt class="label">Findings</dt><dd>{{ scan_counts(scan) }}</dd></div>
+    {% if scan.pr_failed is not none %}<div><dt class="label">PR check</dt><dd>{{ badge('FAILED' if scan.pr_failed else 'PASSED') }}</dd></div>{% endif %}
+  </dl>
+  {% if scan.error %}<p class="rounded bg-red-50 p-3 text-red-800">{{ scan.error }}</p>{% endif %}
+  <div class="flex gap-4">{{ scan_links(scan) }}</div>
+</section>
+{{ engines_panel(engines) }}
+</div>
+{% endblock %}

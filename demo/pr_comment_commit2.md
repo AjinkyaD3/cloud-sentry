@@ -1,12 +1,12 @@
-## 🛡️ CloudSentry scan: commit `b7e6d68`
-**Check result: ❌ FAILED** · 2 new · 7 existing · 2 fixed
+## 🛡️ CloudSentry scan: commit `824b332`
+**Check result: ❌ FAILED** · 2 new · 18 existing · 2 fixed
 
 | Severity | Where | Issue |
 |---|---|---|
-| 🟥 CRITICAL | `app.py:32` | Possible hard-coded secret committed to the repository. |
+| 🟥 CRITICAL | `app.py:32` | Possible hard-coded secret (Identified a pattern that may indicate AWS credentials, risking unauthorized cloud resource access and data breaches on AWS platforms.) committed to the repository. |
 | 🟧 HIGH | `app.py:30` | yaml.load without SafeLoader can execute arbitrary objects. |
 
-<details><summary>How to fix: secret.aws-access-key</summary>
+<details><summary>How to fix: secret.aws-access-token</summary>
 
 - **What:** A credential appears to be committed in source code.
 - **Why:** Anyone with repo access (or leaked history) can use it.

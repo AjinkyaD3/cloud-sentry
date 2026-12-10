@@ -1,0 +1,52 @@
+﻿{% macro badge(value) -%}
+  {% set colors = {
+    'CRITICAL':'bg-red-600 text-white', 'HIGH':'bg-orange-500 text-slate-950',
+    'MEDIUM':'bg-amber-500 text-slate-950', 'LOW':'bg-sky-500 text-slate-950',
+    'NEW':'bg-green-100 text-green-800', 'EXISTING':'bg-slate-200 text-slate-800',
+    'FIXED':'border border-emerald-500 text-emerald-800',
+    'OPEN':'bg-red-100 text-red-800', 'ACKNOWLEDGED':'bg-amber-100 text-amber-900',
+    'RESOLVED':'bg-green-100 text-green-800', 'COMPLETED':'bg-green-100 text-green-800',
+    'FAILED':'bg-red-100 text-red-800', 'PASSED':'bg-green-100 text-green-800',
+    'REAL':'bg-green-100 text-green-800', 'STAND-IN':'bg-amber-100 text-amber-900'
+  } %}
+  <span class="badge {{ colors.get(value, 'bg-slate-100 text-slate-700') }}">{{ value }}</span>
+{%- endmacro %}
+
+{% macro engines_panel(engines) %}
+<section class="card">
+  <h2 class="mb-3 font-semibold">Scan engines</h2>
+  <div class="grid gap-3 lg:grid-cols-3">
+  {% for key, label in [('sast','SAST'),('sca','SCA'),('secrets','Secrets')] %}
+    {% set engine = engines.get(key) %}
+    <div class="rounded-lg bg-slate-50 p-3">
+      <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="label">{{ label }}</h3>
+      {% if engine %}{{ badge('REAL' if engine.real else 'STAND-IN') }}{% endif %}</div>
+      <p class="mt-1 text-sm">{{ engine.tool if engine else '—' }}{% if engine and engine.version %} · {{ engine.version }}{% endif %}</p>
+    </div>
+  {% endfor %}
+  </div>
+  {% for key, note in engines.items() if key.endswith('_error') %}
+  <p class="mt-2 rounded bg-amber-50 p-2 text-sm text-amber-900">{{ note }}</p>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro scan_counts(scan) -%}
+{{ badge('NEW') }} {{ scan.n_new }} &nbsp; {{ badge('EXISTING') }} {{ scan.n_existing }} &nbsp; {{ badge('FIXED') }} {{ scan.n_fixed }}
+{%- endmacro %}
+
+{% macro scan_links(scan) -%}
+<a class="link" href="{{ url_for('findings_page', scan=scan.id) }}">Findings</a>
+<a class="link" href="{{ url_for('pr_comment', scan=scan.id) }}">PR comment</a>
+{%- endmacro %}
+
+{% macro incident_actions(row) -%}
+{% if row.status != 'RESOLVED' %}
+<div class="flex flex-wrap gap-2">
+  {% if row.status == 'OPEN' %}
+  <form method="post" action="{{ url_for('acknowledge_incident', incident_id=row.id) }}"><button class="secondary">Acknowledge</button></form>
+  {% endif %}
+  <form method="post" action="{{ url_for('resolve_incident', incident_id=row.id) }}"><button class="secondary">Resolve</button></form>
+</div>
+{% endif %}
+{%- endmacro %}
