@@ -23,7 +23,7 @@
   {% endif %}
 </section>
 <section class="card space-y-3">
-  <div class="flex flex-wrap items-center gap-3"><h2 class="font-semibold">AI explanation</h2>{{ badge('Claude' if explanation.source == 'claude' else 'Offline template') }}</div>
+  <div class="flex flex-wrap items-center gap-3"><h2 class="font-semibold">AI explanation</h2>{{ badge({'claude': 'Claude', 'gemini': 'Gemini'}.get(explanation.source, 'Offline template')) }}</div>
   {% for key, heading in [('what_is_wrong','What is wrong'),('why_it_matters','Why it matters'),('how_to_fix','How to fix')] %}
   <div><h3 class="label">{{ heading }}</h3><p>{{ explanation[key] }}</p></div>
   {% endfor %}

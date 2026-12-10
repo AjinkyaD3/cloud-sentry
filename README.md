@@ -16,7 +16,7 @@ Check what is real on your machine: `python -m cloudsentry.doctor`.
 | SAST | Semgrep with `rules/rules.yml` | built-in pattern checker (same rule ids) |
 | SCA | Trivy (CVE database, JSON parsed) | bundled `rules/advisories.json` |
 | Secrets | Gitleaks (`--redact`) | regex scanner |
-| Explanations | Claude API if `ANTHROPIC_API_KEY` is set | offline templates (labelled), cached by fingerprint |
+| Explanations | Gemini (free tier) if `GEMINI_API_KEY` is set, or Claude if `ANTHROPIC_API_KEY` is set (`CS_LLM=gemini\|claude\|offline` forces one) | offline templates (labelled), cached by fingerprint; also used automatically if the API call fails |
 | Alerts | - | logged in an alert table (SMTP/Mailpit = M2) |
 | Webhook | HMAC-SHA256 + delivery-id de-duplication | - |
 

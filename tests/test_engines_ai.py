@@ -111,3 +111,37 @@ def test_trivy_retries_with_cached_db_when_refresh_fails(tmp_path, monkeypatch):
     raw = engines.run_trivy(tmp_path, info)
     assert len(calls) == 2 and "--skip-db-update" in calls[1]
     assert raw and info["sca"]["real"] is True and "cached" in info["sca_note"]
+
+
+def _finding(fp="FPG"):
+    return dict(category="SAST", rule_id="cs.python.eval-injection", fingerprint=fp, message="m", file="a.py",
+                snippet='key = "AKIAABCDEFGHIJKLMNOP"; eval(x)', severity="CRITICAL")
+
+
+def test_gemini_used_when_key_set_with_redacted_prompt_and_cached(tmp_path, monkeypatch):
+    import io, json as _json, urllib.request
+    sent = {}
+    class R(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+    def fake_open(req, timeout=0):
+        sent["body"] = req.data.decode(); sent["key"] = req.get_header("X-goog-api-key")
+        reply = {"candidates": [{"content": {"parts": [{"text": '```json\n{"what_is_wrong":"W","why_it_matters":"Y","how_to_fix":"H","fixed_code":null}\n```'}]}}]}
+        return R(_json.dumps(reply).encode())
+    monkeypatch.setattr(urllib.request, "urlopen", fake_open)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False); monkeypatch.delenv("CS_LLM", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    s = Store(str(tmp_path / "g.db")); explain.STATS.update(cache_hits=0, template=0, llm_calls=0)
+    e = explain.explain(_finding(), s)
+    assert e["source"] == "gemini" and e["what_is_wrong"] == "W" and "AKIAABCDEFGHIJKLMNOP" not in sent["body"] and sent["key"] == "test-key"
+    explain.explain(_finding(), s)
+    assert explain.STATS["llm_calls"] == 1 and explain.STATS["cache_hits"] == 1       # second call served from cache
+
+
+def test_gemini_failure_falls_back_to_offline_template(tmp_path, monkeypatch):
+    import urllib.request
+    def boom(req, timeout=0): raise OSError("quota exceeded")
+    monkeypatch.setattr(urllib.request, "urlopen", boom)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False); monkeypatch.setenv("GEMINI_API_KEY", "k")
+    e = explain.explain(_finding("FPH"), Store(str(tmp_path / "h.db")))
+    assert e["source"] == "template" and e["how_to_fix"]
