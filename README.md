@@ -4,6 +4,26 @@ Early **prototype** (Stage I, B.E. IT, Sinhgad College of Engineering, Pune, tea
 
 CloudSentry watches a code repository, **detects** vulnerabilities (code, dependencies, secrets), **explains** how to fix them, comments only on **new** problems in a pull request, and **tracks serious findings as incidents** until they are fixed.
 
+## Run the demo (Stage I)
+**One command** (Windows: double-click or run `run_demo.bat`; Linux/macOS: `./run_demo.sh`). It installs the Python deps, runs the
+3-commit demo story from `demo/story.py` through the real scanners (~40 s), and opens the web app at http://127.0.0.1:5000.
+
+**Login:** `demo@cloudsentry.dev` / `demo123` &nbsp;·&nbsp; `run_demo.bat quick` reuses existing demo data.
+Check what is real on your machine: `python -m cloudsentry.doctor`.
+
+| Part | Real | Fallback (shown as STAND-IN in the UI) |
+|---|---|---|
+| SAST | Semgrep with `rules/rules.yml` | built-in pattern checker (same rule ids) |
+| SCA | Trivy (CVE database, JSON parsed) | bundled `rules/advisories.json` |
+| Secrets | Gitleaks (`--redact`) | regex scanner |
+| Explanations | Claude API if `ANTHROPIC_API_KEY` is set | offline templates (labelled), cached by fingerprint |
+| Alerts | - | logged in an alert table (SMTP/Mailpit = M2) |
+| Webhook | HMAC-SHA256 + delivery-id de-duplication | - |
+
+On Windows the scanners run inside WSL Ubuntu (`~/.local/bin`: `pip3 install --user semgrep`, plus the Trivy and Gitleaks release binaries);
+see `DECISIONS.md` D3. First Trivy run downloads its vulnerability DB (needs internet once). Demo walkthrough and viva answers: `DEMO_SCRIPT.md`.
+Scope vs the report: `docs/DEMO_SCOPE.md`. Tests: `python -m pytest -q tests`.
+
 ## What this prototype does today (runs locally, no GitHub needed)
 | Stage | Status |
 |---|---|

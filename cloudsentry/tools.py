@@ -70,6 +70,8 @@ def version(tool: str):
     try:
         r = run(tool, ["--version"], timeout=60)
         out = (r.stdout or r.stderr).strip().splitlines()
-        return out[0].replace("Version:", "").strip() if out else "?"
+        import re
+        m = re.search(r"\d+\.\d+(\.\d+)?", out[0]) if out else None
+        return m.group(0) if m else "?"
     except Exception:
         return None

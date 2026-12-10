@@ -15,6 +15,8 @@ def do_scan(repo: Path, store: Store, branch=None, default_branch="main", now=No
     name = repo_name or repo.name
     t0 = time.time(); info = {}
     try:
+        if not repo.is_dir():
+            raise FileNotFoundError(f"repository path not found: {repo.name}")   # TC-06: clone/checkout failure -> FAILED scan
         findings = core.normalize(repo, engines.scan_all(repo, info))
     except Exception as ex:      # e.g. repo path vanished: record a FAILED scan (TC-06) instead of crashing
         store.save_scan(name, branch, sha, [], 0, 0, 0, 100, now, duration=time.time() - t0, engines=info, trigger=trigger,
